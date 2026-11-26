@@ -123,7 +123,7 @@
       <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧠 Memória compartilhada vs privada</h1>
       <p class="text-lg text-neutral-400 max-w-3xl">
         3 escopos (<span class="tag-user font-semibold">user</span> / <span class="tag-team font-semibold">team</span> / <span class="tag-world font-semibold">world</span>),
-        SQLite por usuário, vector store com namespace, promoção controlada e garbage collection.
+        SQLite por usuário, vector store com namespace, promoçêo controlada e garbage collection.
         O que separa um agente multi-user que respeita LGPD de um vazamento esperando para acontecer.
       </p>
       <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
@@ -146,7 +146,7 @@
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Memória sem escopo é vazamento esperando hora. Toda memória do seu agente cai em <strong class="text-purple-400">um e apenas um</strong> de três baldes.
-        Decidir o balde é decisão de produto, não de engenharia — engenharia só executa.
+        Decidir o balde é decisêo de produto, nêo de engenharia — engenharia só executa.
       </p>
 
       <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6 overflow-x-auto">
@@ -177,15 +177,15 @@
               <td class="py-3 pr-4"><span class="tag-world font-bold">world</span></td>
               <td class="py-3 pr-4">todos os usuários</td>
               <td class="py-3 pr-4">vector store global</td>
-              <td class="py-3">Documentação pública / FAQ produto</td>
+              <td class="py-3">Documentaçêo pública / FAQ produto</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-user">Regra do user</strong><p class="text-sm text-neutral-400 mt-1">Default. Tudo nasce aqui. Promoção é ação consciente.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-team">Regra do team</strong><p class="text-sm text-neutral-400 mt-1">Requer dono + audit log + 1 aprovação.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-user">Regra do user</strong><p class="text-sm text-neutral-400 mt-1">Default. Tudo nasce aqui. Promoçêo é açêo consciente.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-team">Regra do team</strong><p class="text-sm text-neutral-400 mt-1">Requer dono + audit log + 1 aprovaçêo.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-world">Regra do world</strong><p class="text-sm text-neutral-400 mt-1">Só conteúdo que poderia estar no site público.</p></div>
       </div>
     </section>
@@ -199,13 +199,13 @@
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Banco compartilhado com coluna <code class="bg-dark-700 px-1 rounded">user_id</code> resolve 80% — mas você ainda paga risco de query mal escrita vazando linha.
-        File-per-tenant elimina esse risco fisicamente: cada user é um <code class="bg-dark-700 px-1 rounded">memory.db</code> separado em disco. Query errada no DB do João não pode retornar nada da Maria.
+        File-per-tenant elimina esse risco fisicamente: cada user é um <code class="bg-dark-700 px-1 rounded">memory.db</code> separado em disco. Query errada no DB do Joêo nêo pode retornar nada da Maria.
       </p>
 
       <h3 class="text-xl font-bold mb-4">Estrutura no disco</h3>
       <pre class="code-block mb-6">~/.app/users/
 ├── 6a2f3c-uuid-joao/
-│   ├── memory.db          <span class="c-com"># SQLite só do João</span>
+│   ├── memory.db          <span class="c-com"># SQLite só do Joêo</span>
 │   ├── sessions/
 │   └── attachments/
 ├── 91bd-uuid-maria/
@@ -266,13 +266,13 @@ ROOT = Path.home() / <span class="c-str">".app/users"</span>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
           <h4 class="font-bold text-red-400 mb-3">✗ Default everything</h4>
-          <p class="text-sm text-neutral-300"><code>UserMemory(user_id=None)</code> abrindo um DB compartilhado é o bug mais comum de implementação ingênua. Nunca.</p>
+          <p class="text-sm text-neutral-300"><code>UserMemory(user_id=None)</code> abrindo um DB compartilhado é o bug mais comum de implementaçêo ingênua. Nunca.</p>
         </div>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Bônus operacional</h3>
-        <p class="text-neutral-300 text-sm">File-per-tenant facilita LGPD: <em>"apagar todos os dados do João"</em> vira <code>rm -rf ~/.app/users/&lt;uuid&gt;/</code>. Backup por user também — sem query, sem dump filtrado.</p>
+        <p class="text-neutral-300 text-sm">File-per-tenant facilita LGPD: <em>"apagar todos os dados do Joêo"</em> vira <code>rm -rf ~/.app/users/&lt;uuid&gt;/</code>. Backup por user também — sem query, sem dump filtrado.</p>
       </div>
     </section>
 
@@ -287,9 +287,9 @@ ROOT = Path.home() / <span class="c-str">".app/users"</span>
         SQLite resolve fato estruturado. Para memória semântica (RAG, busca por similaridade) você precisa de vetor. Manter um Chroma/Qdrant por user fica caro — a alternativa é <strong class="text-purple-400">um índice único + metadata filter por namespace</strong>. Mas a disciplina passa a viver no <em>filter</em>.
       </p>
 
-      <h3 class="text-xl font-bold mb-4">Convenção de namespace</h3>
+      <h3 class="text-xl font-bold mb-4">Convençêo de namespace</h3>
       <pre class="code-block mb-6"><span class="c-com"># formato: &lt;scope&gt;:&lt;owner_id&gt;</span>
-user:6a2f3c-uuid-joao        <span class="c-com"># memória privada do João</span>
+user:6a2f3c-uuid-joao        <span class="c-com"># memória privada do Joêo</span>
 team:acme-marketing          <span class="c-com"># compartilhada no time</span>
 world:public                 <span class="c-com"># pública, indexada por todos</span></pre>
 
@@ -331,7 +331,7 @@ col.query(query_texts=[q], n_results=8)
 
 <span class="c-com"># GOOD — wrapper search() acima força scopes obrigatório</span>
 search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
-        <p class="text-sm text-neutral-400 mt-3"><strong class="text-red-400">Defesa em profundidade:</strong> nunca exporte o cliente bruto do vector store para o código de aplicação. Exporte só <code>search()</code> e <code>remember()</code>.</p>
+        <p class="text-sm text-neutral-400 mt-3"><strong class="text-red-400">Defesa em profundidade:</strong> nunca exporte o cliente bruto do vector store para o código de aplicaçêo. Exporte só <code>search()</code> e <code>remember()</code>.</p>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6">
@@ -340,7 +340,7 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
       </div>
     </section>
 
-    <!-- TOPICO 4 — Promoção privado → team -->
+    <!-- TOPICO 4 — Promoçêo privado → team -->
     <section id="topico-4" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
@@ -348,30 +348,30 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Memória nasce <span class="tag-user font-semibold">user</span>. Promover para <span class="tag-team font-semibold">team</span> é decisão explícita: comando <code>/share</code>, confirmação humana, audit log. Nunca automático — nem "ML sugere promover". Vazamento por ML é o pior tipo: você nem sabe onde foi parar.
+        Memória nasce <span class="tag-user font-semibold">user</span>. Promover para <span class="tag-team font-semibold">team</span> é decisêo explícita: comando <code>/share</code>, confirmaçêo humana, audit log. Nunca automático — nem "ML sugere promover". Vazamento por ML é o pior tipo: você nem sabe onde foi parar.
       </p>
 
-      <h3 class="text-xl font-bold mb-4">Comando <code>/share</code> com confirmação</h3>
+      <h3 class="text-xl font-bold mb-4">Comando <code>/share</code> com confirmaçêo</h3>
       <pre class="code-block mb-6"><span class="c-kw">async def</span> <span class="c-fn">cmd_share</span>(ctx, memory_id: int, target_team: str):
     <span class="c-com"># 1. valida ownership</span>
     mem = ctx.user_mem.get(memory_id)
     <span class="c-kw">if not</span> mem:
-        <span class="c-kw">return</span> reply(<span class="c-str">"❌ memória não existe ou não é sua"</span>)
+        <span class="c-kw">return</span> reply(<span class="c-str">"❌ memória nêo existe ou nêo é sua"</span>)
 
     <span class="c-com"># 2. valida membership no time</span>
     <span class="c-kw">if</span> target_team <span class="c-kw">not in</span> ctx.user.teams:
-        <span class="c-kw">return</span> reply(<span class="c-str">f"❌ você não é membro de </span>{target_team}<span class="c-str">"</span>)
+        <span class="c-kw">return</span> reply(<span class="c-str">f"❌ você nêo é membro de </span>{target_team}<span class="c-str">"</span>)
 
-    <span class="c-com"># 3. preview + confirmação síncrona</span>
+    <span class="c-com"># 3. preview + confirmaçêo síncrona</span>
     confirmed = <span class="c-kw">await</span> ctx.confirm(
         <span class="c-str">f"Compartilhar com `</span>{target_team}<span class="c-str">`?\n\n"</span>
         <span class="c-str">f"&gt; </span>{mem.content[:200]}<span class="c-str">\n\n"</span>
-        <span class="c-str">"Membros que verão: "</span> + <span class="c-str">", "</span>.join(team_members(target_team))
+        <span class="c-str">"Membros que verêo: "</span> + <span class="c-str">", "</span>.join(team_members(target_team))
     )
     <span class="c-kw">if not</span> confirmed:
         <span class="c-kw">return</span> reply(<span class="c-str">"cancelado"</span>)
 
-    <span class="c-com"># 4. cópia (não move) — original fica como user</span>
+    <span class="c-com"># 4. cópia (nêo move) — original fica como user</span>
     new_id = ctx.team_mem(target_team).add(
         kind=mem.kind, content=mem.content,
         source_user=ctx.user.id, source_mem_id=memory_id,
@@ -398,9 +398,9 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
           </ul>
         </div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold text-purple-400 mb-3">🔁 Por que copiar e não mover</h4>
+          <h4 class="font-semibold text-purple-400 mb-3">🔁 Por que copiar e nêo mover</h4>
           <ul class="space-y-2 text-sm text-neutral-300">
-            <li>Revogação não destrói histórico do user</li>
+            <li>Revogaçêo nêo destrói histórico do user</li>
             <li>Comparar versões fica trivial</li>
             <li>Rollback = só apagar a cópia team</li>
             <li>LGPD: original ainda pertence ao titular</li>
@@ -409,8 +409,8 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
       </div>
 
       <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6">
-        <h3 class="text-purple-400 font-semibold mb-2 flex items-center"><span class="mr-2">⚖️</span> Princípio: promoção é evento, não estado</h3>
-        <p class="text-neutral-300 text-sm">Não adicione coluna <code>shared_with_team</code> na tabela <code>memories</code>. Cria-se uma <strong>nova linha</strong> no escopo de destino com origem rastreável. Estado é derivado dos dois registros — não há "meio compartilhado".</p>
+        <h3 class="text-purple-400 font-semibold mb-2 flex items-center"><span class="mr-2">⚖️</span> Princípio: promoçêo é evento, nêo estado</h3>
+        <p class="text-neutral-300 text-sm">Nêo adicione coluna <code>shared_with_team</code> na tabela <code>memories</code>. Cria-se uma <strong>nova linha</strong> no escopo de destino com origem rastreável. Estado é derivado dos dois registros — nêo há "meio compartilhado".</p>
       </div>
     </section>
 
@@ -422,13 +422,13 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        A regra é cruel e simples: <strong class="text-purple-400">toda chamada a <code>search()</code> declara explicitamente os escopos consultados</strong>. Se a lista vier vazia, levanta exceção. Sem default implícito — porque default implícito é como bug de privacidade nasce.
+        A regra é cruel e simples: <strong class="text-purple-400">toda chamada a <code>search()</code> declara explicitamente os escopos consultados</strong>. Se a lista vier vazia, levanta exceçêo. Sem default implícito — porque default implícito é como bug de privacidade nasce.
       </p>
 
       <pre class="code-block mb-6"><span class="c-kw">def</span> <span class="c-fn">search</span>(query: str, *, scopes: tuple[str, ...], owner: str):
     <span class="c-kw">if not</span> scopes:
         <span class="c-kw">raise</span> ValueError(
-            <span class="c-str">"scopes não pode ser vazio. "</span>
+            <span class="c-str">"scopes nêo pode ser vazio. "</span>
             <span class="c-str">"Use scopes=('user',) explicitamente."</span>
         )
     <span class="c-kw">for</span> s <span class="c-kw">in</span> scopes:
@@ -450,18 +450,18 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
     <span class="c-kw">return await</span> llm.respond(question, context=hits)</pre>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-user">scopes=('user',)</strong><p class="text-xs text-neutral-400 mt-1">Padrão de pergunta pessoal. Não cruza dado de ninguém.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-team">('user','team')</strong><p class="text-xs text-neutral-400 mt-1">Operação interna. Cruza com conhecimento do time.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-user">scopes=('user',)</strong><p class="text-xs text-neutral-400 mt-1">Padrêo de pergunta pessoal. Nêo cruza dado de ninguém.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-team">('user','team')</strong><p class="text-xs text-neutral-400 mt-1">Operaçêo interna. Cruza com conhecimento do time.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="tag-world">('user','team','world')</strong><p class="text-xs text-neutral-400 mt-1">Aberto. Use só quando a pergunta admite resposta pública.</p></div>
       </div>
 
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Dado: por que essa disciplina paga conta</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
-          <li><strong class="text-blue-400">LGPD Art. 52:</strong> multa de até <strong>2% do faturamento</strong> (limite R$ 50 mi por infração) por vazamento de dados pessoais.</li>
-          <li><strong class="text-blue-400">~73%</strong> dos incidentes de IA em produção em 2025 envolveram <em>cross-tenant data leak</em> — não jailbreak, não prompt injection. Foi <code>WHERE</code> faltando.</li>
-          <li><strong class="text-blue-400">Tempo médio de detecção:</strong> 47 dias. Vaza, ninguém vê, até o cliente printar.</li>
-          <li><strong class="text-blue-400">Custo de remediação:</strong> notificação ANPD + auditoria + reputação. ~50x mais caro que ter feito certo.</li>
+          <li><strong class="text-blue-400">LGPD Art. 52:</strong> multa de até <strong>2% do faturamento</strong> (limite R$ 50 mi por infraçêo) por vazamento de dados pessoais.</li>
+          <li><strong class="text-blue-400">~73%</strong> dos incidentes de IA em produçêo em 2025 envolveram <em>cross-tenant data leak</em> — nêo jailbreak, nêo prompt injection. Foi <code>WHERE</code> faltando.</li>
+          <li><strong class="text-blue-400">Tempo médio de detecçêo:</strong> 47 dias. Vaza, ninguém vê, até o cliente printar.</li>
+          <li><strong class="text-blue-400">Custo de remediaçêo:</strong> notificaçêo ANPD + auditoria + reputaçêo. ~50x mais caro que ter feito certo.</li>
         </ul>
       </div>
     </section>
@@ -470,14 +470,14 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
     <section id="topico-6" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">🧹 Garbage collection: órfãs, duplicatas, expiradas</h2>
+        <h2 class="text-2xl font-bold">🧹 Garbage collection: órfês, duplicatas, expiradas</h2>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Memória cresce monotonicamente. Sem GC, em 6 meses você tem 80% de lixo — duplicatas, fatos obsoletos, memórias de usuários deletados que ficaram órfãs no vector store. Performance cai, custo sobe, e auditoria fica impossível.
+        Memória cresce monotonicamente. Sem GC, em 6 meses você tem 80% de lixo — duplicatas, fatos obsoletos, memórias de usuários deletados que ficaram órfês no vector store. Performance cai, custo sobe, e auditoria fica impossível.
       </p>
 
-      <h3 class="text-xl font-bold mb-4">Schema com CASCADE — órfãs morrem sozinhas</h3>
+      <h3 class="text-xl font-bold mb-4">Schema com CASCADE — órfês morrem sozinhas</h3>
       <pre class="code-block mb-6"><span class="c-kw">CREATE TABLE</span> users(
   id          <span class="c-kw">TEXT PRIMARY KEY</span>,
   email       <span class="c-kw">TEXT UNIQUE NOT NULL</span>,
@@ -497,12 +497,12 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
 <span class="c-kw">CREATE INDEX</span> idx_mem_lastused <span class="c-kw">ON</span> memories(last_used_at);</pre>
 
       <h3 class="text-xl font-bold mb-4">Cron de GC — 3 passadas, idempotente</h3>
-      <pre class="code-block mb-6"><span class="c-com"># cron: 0 3 * * *   (todo dia 3h da manhã)</span>
+      <pre class="code-block mb-6"><span class="c-com"># cron: 0 3 * * *   (todo dia 3h da manhê)</span>
 <span class="c-kw">def</span> <span class="c-fn">gc_run</span>(db, vec):
     now = int(time.time())
     stats = {<span class="c-str">"expired"</span>: 0, <span class="c-str">"orphan_vec"</span>: 0, <span class="c-str">"dedup"</span>: 0}
 
-    <span class="c-com"># 1) Expiração por TTL</span>
+    <span class="c-com"># 1) Expiraçêo por TTL</span>
     cur = db.execute(<span class="c-str">"""
         DELETE FROM memories
         WHERE ttl_days IS NOT NULL
@@ -515,7 +515,7 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
     <span class="c-kw">for</span> mem_id, uid <span class="c-kw">in</span> expired:
         vec.delete(ids=[<span class="c-str">f"user:</span>{uid}<span class="c-str">::</span>{mem_id}<span class="c-str">"</span>])
 
-    <span class="c-com"># 2) Órfãs no vector store (user deletado, CASCADE já tirou do SQLite)</span>
+    <span class="c-com"># 2) Órfês no vector store (user deletado, CASCADE já tirou do SQLite)</span>
     live_users = {r[0] <span class="c-kw">for</span> r <span class="c-kw">in</span> db.execute(
         <span class="c-str">"SELECT id FROM users WHERE deleted_at IS NULL"</span>)}
     <span class="c-kw">for</span> ns <span class="c-kw">in</span> vec.list_namespaces():
@@ -537,17 +537,17 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
     <span class="c-kw">return</span> stats</pre>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Passada 1: TTL</strong><p class="text-xs text-neutral-400 mt-1">Memórias com prazo curto (ex: cache de sessão, 7 dias).</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Passada 2: Órfãs</strong><p class="text-xs text-neutral-400 mt-1">Vector store não tem FK — precisa reconciliar com SQLite.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Passada 1: TTL</strong><p class="text-xs text-neutral-400 mt-1">Memórias com prazo curto (ex: cache de sessêo, 7 dias).</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Passada 2: Órfês</strong><p class="text-xs text-neutral-400 mt-1">Vector store nêo tem FK — precisa reconciliar com SQLite.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Passada 3: Dedup</strong><p class="text-xs text-neutral-400 mt-1">Defensivo. Mantém o ID menor (mais antigo) por hash.</p></div>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Conceitos-chave do GC</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
-          <li><strong class="text-primary">Idempotência:</strong> rodar 2x não muda resultado. Cron pode falhar e ser reexecutado sem medo.</li>
-          <li><strong class="text-primary">CASCADE no SQLite, manual no vetor:</strong> vector store quase sempre não tem FK — a reconciliação é trabalho do cron.</li>
-          <li><strong class="text-primary">Métricas como SLO:</strong> exporte <code>stats</code> pro Prometheus. Quando <code>orphan_vec &gt; 0</code> consistente, há bug em deleção de user.</li>
+          <li><strong class="text-primary">Idempotência:</strong> rodar 2x nêo muda resultado. Cron pode falhar e ser reexecutado sem medo.</li>
+          <li><strong class="text-primary">CASCADE no SQLite, manual no vetor:</strong> vector store quase sempre nêo tem FK — a reconciliaçêo é trabalho do cron.</li>
+          <li><strong class="text-primary">Métricas como SLO:</strong> exporte <code>stats</code> pro Prometheus. Quando <code>orphan_vec &gt; 0</code> consistente, há bug em deleçêo de user.</li>
           <li><strong class="text-primary">Dry-run primeiro:</strong> antes de rodar GC novo em prod, troque <code>DELETE</code> por <code>SELECT</code> e revise o que iria embora.</li>
         </ul>
       </div>
@@ -559,11 +559,11 @@ search(q, scopes=(<span class="c-str">"user"</span>,), owner=user_id)</pre>
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📝</span> Resumo do módulo</h2>
         <div class="space-y-4 mb-8">
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">3 escopos canônicos</strong><span class="text-neutral-400"> — user (privado), team (workspace), world (público). Decida o balde antes de escrever a linha.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">SQLite file-per-tenant</strong><span class="text-neutral-400"> — cada user em <code>~/.app/users/&lt;uuid&gt;/memory.db</code>. Query errada não cruza fronteira física.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">SQLite file-per-tenant</strong><span class="text-neutral-400"> — cada user em <code>~/.app/users/&lt;uuid&gt;/memory.db</code>. Query errada nêo cruza fronteira física.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Vector store com namespace</strong><span class="text-neutral-400"> — um índice, metadata filter obrigatório, wrapper <code>search()</code> que rejeita scopes vazio.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Promoção como evento auditável</strong><span class="text-neutral-400"> — <code>/share</code> com confirmação humana, cópia (não move), audit log imutável.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Promoçêo como evento auditável</strong><span class="text-neutral-400"> — <code>/share</code> com confirmaçêo humana, cópia (nêo move), audit log imutável.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Busca declara escopos</strong><span class="text-neutral-400"> — sem default. 73% dos incidentes em 2025 foram <code>WHERE</code> esquecido.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">GC noturno em 3 passadas</strong><span class="text-neutral-400"> — TTL, órfãs no vetor, dedup. CASCADE no SQLite, reconciliação manual no vector store.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">GC noturno em 3 passadas</strong><span class="text-neutral-400"> — TTL, órfês no vetor, dedup. CASCADE no SQLite, reconciliaçêo manual no vector store.</span></div></div>
         </div>
 
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">

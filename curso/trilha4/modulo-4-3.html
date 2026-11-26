@@ -160,7 +160,7 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Sinapsis não <strong class="text-amber-400">edita</strong> nada. Toda observação é uma
+        Sinapsis nêo <strong class="text-amber-400">edita</strong> nada. Toda observaçêo é uma
         <em>entry</em> nova, com timestamp, autor, contexto. Editar = escrever uma nova entry com
         <code class="text-amber-400">supersedes_id</code> apontando pra anterior. Isso te dá histórico
         completo, audit grátis e zero risco de corromper estado por race condition entre sessões paralelas.
@@ -168,7 +168,7 @@
 
       <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">📌</span> Anatomia de uma entry</h3>
-        <p class="text-neutral-300 mb-3 text-sm">Cada arquivo em <code class="text-amber-400">~/.claude/sinapsis/observations/&lt;DATE&gt;.jsonl</code> é uma linha JSON. Exemplo real de uma decisão registrada hoje:</p>
+        <p class="text-neutral-300 mb-3 text-sm">Cada arquivo em <code class="text-amber-400">~/.claude/sinapsis/observations/&lt;DATE&gt;.jsonl</code> é uma linha JSON. Exemplo real de uma decisêo registrada hoje:</p>
 <pre class="rounded-lg p-4 text-neutral-200"><code>{
   "id": "obs_01HXKQ7P3F4ZT8VN6M2RJW9D1A",
   "ts": "2026-05-18T20:46:11-03:00",
@@ -182,7 +182,7 @@
   "source": "session:claude-code",
   "session_id": "ses_8f3a"
 }</code></pre>
-        <p class="text-sm text-neutral-400 mt-3">Se amanhã mudarmos pra R$ 327, escrevemos <strong class="text-amber-400">nova entry</strong> com <code>supersedes_id: "obs_01HXKQ7P3F4ZT8VN6M2RJW9D1A"</code>. Histórico intacto.</p>
+        <p class="text-sm text-neutral-400 mt-3">Se amanhê mudarmos pra R$ 327, escrevemos <strong class="text-amber-400">nova entry</strong> com <code>supersedes_id: "obs_01HXKQ7P3F4ZT8VN6M2RJW9D1A"</code>. Histórico intacto.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -203,14 +203,14 @@
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Deletar entry obsoleta — use <code>type: "retracted"</code>.</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Misturar clientes no mesmo arquivo sem campo <code>client</code>.</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>JSON malformado — quebra dream cycle silenciosamente.</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Editar arquivo .jsonl à mão. Use SDK.</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Editar arquivo .jsonl à mêo. Use SDK.</span></li>
           </ul>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Formato</strong><p class="text-xs text-neutral-400 mt-1">JSONL — 1 entry por linha.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Rotação</strong><p class="text-xs text-neutral-400 mt-1">1 arquivo por dia.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Rotaçêo</strong><p class="text-xs text-neutral-400 mt-1">1 arquivo por dia.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">ID</strong><p class="text-xs text-neutral-400 mt-1">ULID — ordem temporal.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Audit</strong><p class="text-xs text-neutral-400 mt-1">Grátis — append-only é log.</p></div>
       </div>
@@ -220,11 +220,11 @@
     <section id="topico-2" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">🌙 Dream cycle (cron 3h da manhã)</h2>
+        <h2 class="text-2xl font-bold">🌙 Dream cycle (cron 3h da manhê)</h2>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Às 3h da manhã (launchd no macOS, crontab no Linux) o <strong class="text-amber-400">dream cycle</strong>
+        Às 3h da manhê (launchd no macOS, crontab no Linux) o <strong class="text-amber-400">dream cycle</strong>
         consolida as observações das últimas 24h num único <code>daily-summaries/&lt;DATE&gt;.md</code>.
         É o "sono" do Sinapsis — quando ele transforma ruído em sinal.
       </p>
@@ -242,7 +242,7 @@
           <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">2</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold mb-1">Agrupa por cliente e projeto</h4>
-            <p class="text-neutral-300 text-sm">Buckets: <code>cliente-alpha/rebranding-q2</code>, <code>cliente-beta/landing</code>, <code>_global/preferences</code>. Cada bucket vira uma seção do summary final.</p>
+            <p class="text-neutral-300 text-sm">Buckets: <code>cliente-alpha/rebranding-q2</code>, <code>cliente-beta/landing</code>, <code>_global/preferences</code>. Cada bucket vira uma seçêo do summary final.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -255,7 +255,7 @@
         <div class="flex items-start space-x-4">
           <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">4</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold mb-1">Parse e validação</h4>
+            <h4 class="font-semibold mb-1">Parse e validaçêo</h4>
             <p class="text-neutral-300 text-sm">Cada bullet validado contra schema mínimo (tipo, autor, ref a obs_id origem). Bullet sem ref vai pra <code>_unsourced/</code> e dispara warning no próximo SessionStart.</p>
           </div>
         </div>
@@ -271,7 +271,7 @@
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Tip — SessionStart lê o daily de ontem</h3>
         <p class="text-neutral-300">
-          Quando você abre o Claude Code de manhã, o hook <code>SessionStart</code> injeta o
+          Quando você abre o Claude Code de manhê, o hook <code>SessionStart</code> injeta o
           <code>daily-summaries/&lt;ontem&gt;.md</code> no contexto. Você nunca começa do zero —
           o agente lembra das decisões de ontem sem você precisar narrar de novo. <strong class="text-primary">Essa é a continuidade.</strong>
         </p>
@@ -280,7 +280,7 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Horário</strong><p class="text-xs text-neutral-400 mt-1">03:00 local. Disco ocioso.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Modelo</strong><p class="text-xs text-neutral-400 mt-1">Haiku — ~R$ 0,02/dia.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Duração</strong><p class="text-xs text-neutral-400 mt-1">30-90s pra ~500 obs.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Duraçêo</strong><p class="text-xs text-neutral-400 mt-1">30-90s pra ~500 obs.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Output</strong><p class="text-xs text-neutral-400 mt-1">1 .md por dia, por cliente.</p></div>
       </div>
     </section>
@@ -293,7 +293,7 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Daily summaries são <em>cronológicos</em>. Learnings são <strong class="text-amber-400">atemporais</strong> —
+        Daily summaries sêo <em>cronológicos</em>. Learnings sêo <strong class="text-amber-400">atemporais</strong> —
         regras que o agente extraiu de padrões repetidos. Moram em <code>context/learnings.md</code>
         e seguem o formato <strong class="text-amber-400">Rule + Why + How to apply</strong>.
       </p>
@@ -301,39 +301,39 @@
       <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">📖</span> Exemplo real — context/learnings.md</h3>
 <pre class="rounded-lg p-4 text-neutral-200"><code># Learnings — cliente-alpha
-_Última consolidação: 2026-05-18 (dream cycle)_
+_Última consolidaçêo: 2026-05-18 (dream cycle)_
 
 ## L-001 — Pricing nunca muda sem A/B de 14 dias
-- **Rule**: Não alterar tier/preço sem teste A/B mínimo de 14 dias.
+- **Rule**: Nêo alterar tier/preço sem teste A/B mínimo de 14 dias.
 - **Why**: 3 mudanças anteriores (out/24, jan/25, mar/25) sem teste
   causaram churn médio +4.2pp nos 30 dias seguintes.
 - **How to apply**: Antes de aprovar mudança, criar brief
   `projects/briefs/pricing-test-&lt;data&gt;/` com hipótese e métrica.
 
-## L-002 — Voice: nunca usar "solução" em copy de site
-- **Rule**: Banir "solução" do copy. Trocar por "ferramenta",
+## L-002 — Voice: nunca usar "soluçêo" em copy de site
+- **Rule**: Banir "soluçêo" do copy. Trocar por "ferramenta",
   "atalho" ou nome específico do produto.
-- **Why**: ICP é cético com jargão corporativo. CTR cai 18%
-  em headlines com "solução" (medido em 6 LPs em 2025).
+- **Why**: ICP é cético com jargêo corporativo. CTR cai 18%
+  em headlines com "soluçêo" (medido em 6 LPs em 2025).
 - **How to apply**: Skill `brand-audit` flagga uso. Reescrever
   antes de publicar.
 
 ## L-003 — Reuniões com diretoria: deck antes, fala depois
-- **Rule**: Mandar deck 24h antes. Em reunião, só responder perguntas.
+- **Rule**: Mandar deck 24h antes. Em reuniêo, só responder perguntas.
 - **Why**: 4 reuniões em 2025 onde apresentei ao vivo viraram
-  brainstorm e perderam decisão. Quando mandei antes, decidiu em 30min.
+  brainstorm e perderam decisêo. Quando mandei antes, decidiu em 30min.
 - **How to apply**: Skill `meeting-prep` exige flag `--async-first`.</code></pre>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Origem</strong><p class="text-sm text-neutral-400 mt-1">Dream cycle promove daily-summary virando learning quando padrão se repete 3x+.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Origem</strong><p class="text-sm text-neutral-400 mt-1">Dream cycle promove daily-summary virando learning quando padrêo se repete 3x+.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Escopo</strong><p class="text-sm text-neutral-400 mt-1">Por cliente. <code>_global/learnings.md</code> pra regras universais do operador.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Uso</strong><p class="text-sm text-neutral-400 mt-1">SessionStart injeta learnings do cliente ativo. Custom skill referencia por ID.</p></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Conceito-chave</strong><p class="text-sm text-neutral-400 mt-1">Learning &gt; instruction. Tem <em>razão</em>, não só ordem.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Revisão</strong><p class="text-sm text-neutral-400 mt-1"><code>/evolve</code> 1x/semana revalida com humano antes de gravar.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Conceito-chave</strong><p class="text-sm text-neutral-400 mt-1">Learning &gt; instruction. Tem <em>razêo</em>, nêo só ordem.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Revisêo</strong><p class="text-sm text-neutral-400 mt-1"><code>/evolve</code> 1x/semana revalida com humano antes de gravar.</p></div>
       </div>
     </section>
 
@@ -354,10 +354,10 @@ _Última consolidação: 2026-05-18 (dream cycle)_
         <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Dados típicos no dashboard</h3>
         <ul class="space-y-3 text-neutral-300">
           <li><strong class="text-blue-400">~25.000 obs/cliente/ano</strong> — volume típico após dream limpar duplicatas e supersedidas em 1 cliente ativo de operador médio.</li>
-          <li><strong class="text-blue-400">Última execução do dream</strong> — verde se &lt; 30h, amarelo 30-48h, vermelho &gt; 48h.</li>
+          <li><strong class="text-blue-400">Última execuçêo do dream</strong> — verde se &lt; 30h, amarelo 30-48h, vermelho &gt; 48h.</li>
           <li><strong class="text-blue-400">Custo mensal Haiku</strong> — soma das chamadas do dream cycle (geralmente R$ 0,60-1,80/mês por operador).</li>
           <li><strong class="text-blue-400">Top 10 tags</strong> — quais temas dominam suas obs (pricing, brand, infra, etc).</li>
-          <li><strong class="text-blue-400">Entries sem cliente</strong> — orfãs. Deve ser sempre 0.</li>
+          <li><strong class="text-blue-400">Entries sem cliente</strong> — orfês. Deve ser sempre 0.</li>
           <li><strong class="text-blue-400">Learnings ativos</strong> — quantos por cliente, qual mais aplicado.</li>
         </ul>
       </div>
@@ -368,7 +368,7 @@ _Última consolidação: 2026-05-18 (dream cycle)_
           <ul class="space-y-2 text-sm text-neutral-300">
             <li><strong>1.</strong> Comando gera HTML com dados embedados.</li>
             <li><strong>2.</strong> Abre em browser via <code>open</code> (mac) ou <code>xdg-open</code>.</li>
-            <li><strong>3.</strong> Atualiza ao re-executar — não é live.</li>
+            <li><strong>3.</strong> Atualiza ao re-executar — nêo é live.</li>
             <li><strong>4.</strong> Zero deps, zero rede, zero servidor.</li>
           </ul>
         </div>
@@ -399,18 +399,18 @@ _Última consolidação: 2026-05-18 (dream cycle)_
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
           <h4 class="font-bold text-amber-400 mb-2"><code>/evolve</code></h4>
-          <p class="text-sm text-neutral-300 mb-2">Promove obs repetidas pra learning. Roda interativo: pergunta confirmação antes de escrever em <code>learnings.md</code>.</p>
+          <p class="text-sm text-neutral-300 mb-2">Promove obs repetidas pra learning. Roda interativo: pergunta confirmaçêo antes de escrever em <code>learnings.md</code>.</p>
           <p class="text-xs text-neutral-500">Use: 1x por semana, no /eod de sexta.</p>
         </div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
           <h4 class="font-bold text-amber-400 mb-2"><code>/instinct-status</code></h4>
-          <p class="text-sm text-neutral-300 mb-2">Mostra quais learnings o agente está aplicando ativamente nesta sessão. Útil pra debugar "por que o agente decidiu X".</p>
+          <p class="text-sm text-neutral-300 mb-2">Mostra quais learnings o agente está aplicando ativamente nesta sessêo. Útil pra debugar "por que o agente decidiu X".</p>
           <p class="text-xs text-neutral-500">Use: quando agente sugerir algo estranho.</p>
         </div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
           <h4 class="font-bold text-amber-400 mb-2"><code>/passive-status</code></h4>
           <p class="text-sm text-neutral-300 mb-2">Reporta o que Sinapsis está observando passivamente (hooks ligados, último write, próximo dream).</p>
-          <p class="text-xs text-neutral-500">Use: depois de mudar configuração.</p>
+          <p class="text-xs text-neutral-500">Use: depois de mudar configuraçêo.</p>
         </div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
           <h4 class="font-bold text-amber-400 mb-2"><code>/system-status</code></h4>
@@ -430,14 +430,14 @@ _Última consolidação: 2026-05-18 (dream cycle)_
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Localização</strong><p class="text-xs text-neutral-400 mt-1">~/.claude/commands/</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Localizaçêo</strong><p class="text-xs text-neutral-400 mt-1">~/.claude/commands/</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Escopo</strong><p class="text-xs text-neutral-400 mt-1">Global — todo projeto.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Formato</strong><p class="text-xs text-neutral-400 mt-1">.md com frontmatter.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Versionamento</strong><p class="text-xs text-neutral-400 mt-1">vendor/ no repo iAmasters OS.</p></div>
       </div>
     </section>
 
-    <!-- TOPICO 6 — Comparação SQLite -->
+    <!-- TOPICO 6 — Comparaçêo SQLite -->
     <section id="topico-6" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span>
@@ -445,9 +445,9 @@ _Última consolidação: 2026-05-18 (dream cycle)_
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Pergunta frequente: "por que não usar SQLite com FTS?" Resposta:
-        <strong class="text-amber-400">são camadas diferentes</strong> e se compõem. SQLite é
-        <em>working memory</em> (alta frequência, schema rígido, dura a sessão). Sinapsis é
+        Pergunta frequente: "por que nêo usar SQLite com FTS?" Resposta:
+        <strong class="text-amber-400">sêo camadas diferentes</strong> e se compõem. SQLite é
+        <em>working memory</em> (alta frequência, schema rígido, dura a sessêo). Sinapsis é
         <em>long-term memory</em> (baixa frequência, semântica livre, dura para sempre).
       </p>
 
@@ -463,24 +463,24 @@ _Última consolidação: 2026-05-18 (dream cycle)_
           </thead>
           <tbody class="divide-y divide-dark-600 text-neutral-300">
             <tr><td class="py-3 pr-4 font-semibold">Latência</td><td class="py-3 pr-4">&lt; 1ms (índice em RAM)</td><td class="py-3">10-100ms (read .md)</td></tr>
-            <tr><td class="py-3 pr-4 font-semibold">Evolução</td><td class="py-3 pr-4">Schema rígido. Migration dói.</td><td class="py-3">Append-only. Tipo novo = só usar.</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold">Evoluçêo</td><td class="py-3 pr-4">Schema rígido. Migration dói.</td><td class="py-3">Append-only. Tipo novo = só usar.</td></tr>
             <tr><td class="py-3 pr-4 font-semibold">Custo</td><td class="py-3 pr-4">Quase zero. Disco apenas.</td><td class="py-3">~R$ 0,02/dia (Haiku dream).</td></tr>
             <tr><td class="py-3 pr-4 font-semibold">Complexidade</td><td class="py-3 pr-4">SQL + ORM + migrations.</td><td class="py-3">jsonl + .md. Lê com cat.</td></tr>
             <tr><td class="py-3 pr-4 font-semibold">Audit</td><td class="py-3 pr-4">Trigger + tabela history.</td><td class="py-3">Grátis — append é log.</td></tr>
-            <tr><td class="py-3 pr-4 font-semibold">Uso típico</td><td class="py-3 pr-4">Cache de sessão, FTS rápido.</td><td class="py-3">Continuidade entre sessões.</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold">Uso típico</td><td class="py-3 pr-4">Cache de sessêo, FTS rápido.</td><td class="py-3">Continuidade entre sessões.</td></tr>
           </tbody>
         </table>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
         <strong class="text-amber-400">Compõem.</strong> No iAmasters OS o intelecto usa SQLite
-        pra working memory dentro da sessão (cache de FTS, contagem de tokens, índice de skills).
+        pra working memory dentro da sessêo (cache de FTS, contagem de tokens, índice de skills).
         No final, hook <code>Stop</code> escreve as obs importantes em Sinapsis. Dia seguinte,
         SessionStart injeta o daily-summary — SQLite começa frio, mas com contexto fresco do Sinapsis.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Working memory</strong><p class="text-xs text-neutral-400 mt-1">SQLite. Dura a sessão.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Working memory</strong><p class="text-xs text-neutral-400 mt-1">SQLite. Dura a sessêo.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Long-term memory</strong><p class="text-xs text-neutral-400 mt-1">Sinapsis. Dura para sempre.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-amber-400">Bridge</strong><p class="text-xs text-neutral-400 mt-1">Hook Stop escreve em Sinapsis.</p></div>
       </div>

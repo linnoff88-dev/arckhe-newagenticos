@@ -45,8 +45,8 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 
 <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.2</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">📐 Contratos limpos (lição do intelecto)</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Provider, Channel, Memory, Tool — 4 abstrações que tornam o agente trocável por dentro. Se você não consegue trocar o LLM em 1 dia, suas abstrações estão erradas.</p>
+<h1 class="text-3xl sm:text-4xl font-bold mb-4">📐 Contratos limpos (liçêo do intelecto)</h1>
+<p class="text-lg text-neutral-400 max-w-3xl">Provider, Channel, Memory, Tool — 4 abstrações que tornam o agente trocável por dentro. Se você nêo consegue trocar o LLM em 1 dia, suas abstrações estêo erradas.</p>
 <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">80</div><div class="text-xs text-neutral-400">Minutos</div></div>
@@ -61,25 +61,25 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 <section id="topico-1" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🎯 Por que abstrair (Dependency Inversion na prática)</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Toda dependência externa — LLM, canal de mensagem, banco, ferramenta — entra atrás de uma <strong class="text-blue-400">classe-base abstrata</strong>. O resto do código trabalha contra essa interface, nunca contra a implementação. Resultado: você troca o modelo (Claude → GPT → Gemini) em <em>1 arquivo</em>, não na aplicação inteira.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Toda dependência externa — LLM, canal de mensagem, banco, ferramenta — entra atrás de uma <strong class="text-blue-400">classe-base abstrata</strong>. O resto do código trabalha contra essa interface, nunca contra a implementaçêo. Resultado: você troca o modelo (Claude → GPT → Gemini) em <em>1 arquivo</em>, nêo na aplicaçêo inteira.</p>
 
 <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📌</span> A regra de ouro</h3>
-<p class="text-neutral-300">Se você não consegue trocar o LLM em <strong class="text-blue-400">menos de 1 dia</strong>, suas abstrações estão erradas. Não é exigência teórica — é teste prático de saúde arquitetural.</p>
+<p class="text-neutral-300">Se você nêo consegue trocar o LLM em <strong class="text-blue-400">menos de 1 dia</strong>, suas abstrações estêo erradas. Nêo é exigência teórica — é teste prático de saúde arquitetural.</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Com abstração certa</h4>
+<h4 class="font-bold text-emerald-400 mb-4">✓ Com abstraçêo certa</h4>
 <ul class="space-y-2 text-sm text-neutral-300">
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Testes usam <code class="bg-dark-700 px-1 rounded">FakeProvider</code> — sem chamar API.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>A/B de modelo é flag no config, não refactor.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>A/B de modelo é flag no config, nêo refactor.</span></li>
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Onboarding de dev novo: lê 4 arquivos <code>base.py</code> e entende.</span></li>
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Fallback automático (Claude caiu → GPT) é 5 linhas.</span></li>
 </ul>
 </div>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Sem abstração</h4>
+<h4 class="font-bold text-red-400 mb-4">✗ Sem abstraçêo</h4>
 <ul class="space-y-2 text-sm text-neutral-300">
 <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Teste depende de chave Anthropic — CI custa dinheiro.</span></li>
 <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Trocar modelo = grep + sed em 40 arquivos.</span></li>
@@ -91,7 +91,7 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 
 <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Teste prático</h3>
-<p class="text-neutral-300">Pegue seu agente atual. Tente trocar de Claude pra GPT-4o por 1 hora. Se não der, você sabe onde investir esta semana.</p>
+<p class="text-neutral-300">Pegue seu agente atual. Tente trocar de Claude pra GPT-4o por 1 hora. Se nêo der, você sabe onde investir esta semana.</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -152,9 +152,9 @@ class Provider(ABC):
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> 3 erros comuns</h3>
 <ul class="space-y-2 text-neutral-300 text-sm">
-<li>1. <strong>Expor objetos do SDK</strong> (ex: <code>anthropic.types.Message</code>) na response. Outras implementações não conseguem produzir.</li>
+<li>1. <strong>Expor objetos do SDK</strong> (ex: <code>anthropic.types.Message</code>) na response. Outras implementações nêo conseguem produzir.</li>
 <li>2. <strong>Esquecer <code>finish_reason</code> normalizado.</strong> Cada provider chama diferente; mapeie pra enum próprio.</li>
-<li>3. <strong>Não contar tokens.</strong> Sem isso, não tem custo por user (capítulo 3.6 sofre).</li>
+<li>3. <strong>Nêo contar tokens.</strong> Sem isso, nêo tem custo por user (capítulo 3.6 sofre).</li>
 </ul>
 </div>
 
@@ -169,7 +169,7 @@ class Provider(ABC):
 <section id="topico-3" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">📡 Channel — channels/base.py</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Abstração do canal de entrada/saída. Telegram, Slack, Discord, WhatsApp, Web — todos viram irmãos da mesma classe-base. Adicionar canal novo = 1 arquivo, sem tocar lógica de agente.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Abstraçêo do canal de entrada/saída. Telegram, Slack, Discord, WhatsApp, Web — todos viram irmêos da mesma classe-base. Adicionar canal novo = 1 arquivo, sem tocar lógica de agente.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
 <pre class="code-box text-neutral-300 overflow-x-auto"><code>from abc import ABC, abstractmethod
@@ -213,17 +213,17 @@ class Channel(ABC):
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
 <h4 class="font-bold text-emerald-400 mb-3">✓ Idempotência</h4>
-<p class="text-sm text-neutral-300">Toda mensagem tem ID externo único. Chamar <code>send()</code> 2 vezes com mesma reply_to não duplica visualmente — implementação deduplica.</p>
+<p class="text-sm text-neutral-300">Toda mensagem tem ID externo único. Chamar <code>send()</code> 2 vezes com mesma reply_to nêo duplica visualmente — implementaçêo deduplica.</p>
 </div>
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
 <h4 class="font-bold text-blue-400 mb-3">📦 Metadata canal-específica</h4>
-<p class="text-sm text-neutral-300">Telegram coloca <code>chat_id</code>, Slack põe <code>thread_ts</code>. Agente não precisa saber — só passa adiante.</p>
+<p class="text-sm text-neutral-300">Telegram coloca <code>chat_id</code>, Slack põe <code>thread_ts</code>. Agente nêo precisa saber — só passa adiante.</p>
 </div>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">user_id é externo</strong><p class="text-xs text-neutral-400 mt-1">Stitching pra user interno acontece depois.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">on_message é async</strong><p class="text-xs text-neutral-400 mt-1">Channel não bloqueia esperando.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">on_message é async</strong><p class="text-xs text-neutral-400 mt-1">Channel nêo bloqueia esperando.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">stop() limpo</strong><p class="text-xs text-neutral-400 mt-1">Cancela polling, fecha conexões.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">parse_mode opcional</strong><p class="text-xs text-neutral-400 mt-1">Channel adapta pro formato nativo.</p></div>
 </div>
@@ -284,7 +284,7 @@ class MemoryStore(ABC):
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">recent vs search</strong><p class="text-xs text-neutral-400 mt-1">recent = ordem temporal. search = relevância.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">forget explícito</strong><p class="text-xs text-neutral-400 mt-1">LGPD obriga. Cliente confia mais.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">metadata aberto</strong><p class="text-xs text-neutral-400 mt-1">source_msg_id, confidence, etc.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">id como UUID</strong><p class="text-xs text-neutral-400 mt-1">Não sequencial — evita enumeration.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">id como UUID</strong><p class="text-xs text-neutral-400 mt-1">Nêo sequencial — evita enumeration.</p></div>
 </div>
 </section>
 
@@ -303,7 +303,7 @@ class ToolResult:
 
 class Tool(ABC):
     name: str                 # snake_case, verbo: search_web, send_email
-    description: str          # 1-3 frases. Inclui exemplo + quando NÃO usar
+    description: str          # 1-3 frases. Inclui exemplo + quando NêO usar
     parameters: dict          # JSON Schema. required estrito.
     requires_approval: bool = False  # human-in-the-loop
 
@@ -331,7 +331,7 @@ class Tool(ABC):
 <h4 class="font-bold text-emerald-400 mb-3">✓ Boa description</h4>
 <pre class="code-box text-xs text-neutral-300">"""Busca arquivos no workspace do user
 por nome ou regex. Ex: pattern='*.md'
-retorna paths. Não use para buscar
+retorna paths. Nêo use para buscar
 conteúdo (use grep_files)."""</pre>
 </div>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
@@ -406,18 +406,18 @@ conteúdo (use grep_files)."""</pre>
 <ul class="space-y-2 text-neutral-300 text-sm">
 <li><strong class="text-blue-400">max 5 tool turns:</strong> impede loop infinito (custo + UX).</li>
 <li><strong class="text-blue-400">history=10:</strong> contexto suficiente sem inflar input tokens.</li>
-<li><strong class="text-blue-400">tool error como string:</strong> LLM aprende a se ajustar, não raise.</li>
+<li><strong class="text-blue-400">tool error como string:</strong> LLM aprende a se ajustar, nêo raise.</li>
 <li><strong class="text-blue-400">log no início e fim:</strong> request_id rastreia tudo (T3.6 audit).</li>
 </ul>
 </div>
 
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> O que falta nesta versão (e que aparece nas próximas trilhas)</h3>
+<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> O que falta nesta versêo (e que aparece nas próximas trilhas)</h3>
 <ul class="space-y-2 text-neutral-300 text-sm">
 <li>• <strong>Rate limit por user</strong> — T3.4</li>
 <li>• <strong>requires_approval check</strong> — T3.4</li>
 <li>• <strong>Streaming</strong> — UX boa pede SSE, fica fora deste módulo</li>
-<li>• <strong>Compactação automática quando history fica longo</strong> — exercício</li>
+<li>• <strong>Compactaçêo automática quando history fica longo</strong> — exercício</li>
 </ul>
 </div>
 
@@ -435,12 +435,12 @@ conteúdo (use grep_files)."""</pre>
 <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📝</span> Resumo do módulo</h2>
 <div class="space-y-4 mb-8">
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">4 ABCs + 4 dataclasses ≈ 80 linhas</strong><span class="text-neutral-400"> — base do app inteiro. Resto trabalha contra essas interfaces.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Teste de saúde:</strong><span class="text-neutral-400"> trocar LLM em &lt;1 dia. Se não dá, refatore agora.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Teste de saúde:</strong><span class="text-neutral-400"> trocar LLM em &lt;1 dia. Se nêo dá, refatore agora.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">user_id e session</strong><span class="text-neutral-400"> obrigatórios em tudo. Sem isso, T3 (multi-user) vira pesadelo.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Wire-up de 50 linhas</strong><span class="text-neutral-400"> — não conduce a complexidade gratuita.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Wire-up de 50 linhas</strong><span class="text-neutral-400"> — nêo conduce a complexidade gratuita.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Tool errors viram ToolResult, nunca exception</strong><span class="text-neutral-400"> — fail-soft + LLM se ajusta.</span></div></div>
 </div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3><p class="text-neutral-300">2.3 — Canal Telegram em 50 linhas (primeira implementação concreta de Channel)</p></div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3><p class="text-neutral-300">2.3 — Canal Telegram em 50 linhas (primeira implementaçêo concreta de Channel)</p></div>
 <div class="flex flex-col sm:flex-row gap-4">
 <a href="modulo-2-1.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo anterior</a>
 <a href="modulo-2-3.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">Próximo Módulo →</a>

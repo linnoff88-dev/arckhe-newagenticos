@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="dark">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Módulo 2.5 — Tools que dão dinheiro | New Agentic OS</title>
+<title>Módulo 2.5 — Tools que dêo dinheiro | New Agentic OS</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:'#FACC15',dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'}}}}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 
 <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.5</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🛠️ Tools que dão dinheiro</h1>
+<h1 class="text-3xl sm:text-4xl font-bold mb-4">🛠️ Tools que dêo dinheiro</h1>
 <p class="text-lg text-neutral-400 max-w-3xl">Provider responde texto. <strong class="text-blue-400">Tool faz acontecer.</strong> Shell que executa comando, Web que busca conteúdo real, Calendar que agenda, File que escreve. Cada tool é um vetor de receita — e um vetor de risco. Aqui você aprende a fazer as duas coisas direito.</p>
 <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
@@ -61,7 +61,7 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 <section id="topico-1" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🧬 Anatomia de uma tool</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Toda tool tem <strong class="text-blue-400">4 partes</strong>: <code>name</code> (verbo snake_case), <code>description</code> (1-3 frases que o LLM lê pra decidir), <code>parameters</code> (JSON Schema strict) e <code>execute</code> (a função que roda). Nada mais. Se sua tool tem mais conceitos, você está embutindo lógica de negócio que pertence a outra camada.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Toda tool tem <strong class="text-blue-400">4 partes</strong>: <code>name</code> (verbo snake_case), <code>description</code> (1-3 frases que o LLM lê pra decidir), <code>parameters</code> (JSON Schema strict) e <code>execute</code> (a funçêo que roda). Nada mais. Se sua tool tem mais conceitos, você está embutindo lógica de negócio que pertence a outra camada.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
 <pre class="code-box text-neutral-300 overflow-x-auto"><code>from abc import ABC, abstractmethod
@@ -98,19 +98,19 @@ class Tool(ABC):
 <ul class="space-y-2 text-neutral-300 text-sm">
 <li><strong class="text-blue-400">name:</strong> aparece literal no <code>tool_calls[].name</code>. Mude o nome e quebrar todos os logs históricos.</li>
 <li><strong class="text-blue-400">description:</strong> é <em>system prompt parcial</em>. O LLM escolhe a tool baseado nela. Vaga = nunca chamada (ou chamada errado).</li>
-<li><strong class="text-blue-400">parameters:</strong> JSON Schema. <code>required</code> estrito + <code>additionalProperties: false</code> evitam alucinação de argumentos.</li>
+<li><strong class="text-blue-400">parameters:</strong> JSON Schema. <code>required</code> estrito + <code>additionalProperties: false</code> evitam alucinaçêo de argumentos.</li>
 <li><strong class="text-blue-400">execute:</strong> async. Recebe <code>session</code> (quem chama) + <code>**kwargs</code> (validados pelo schema antes de chegar).</li>
 </ul>
 </div>
 
 <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Description é system prompt parcial</h3>
-<p class="text-neutral-300 text-sm">O LLM lê a description de toda tool registrada <em>em cada turno</em>. Cada palavra ocupa input tokens e influencia decisão. Trate como prompt: claro, conciso, exemplos, "quando NÃO usar".</p>
+<p class="text-neutral-300 text-sm">O LLM lê a description de toda tool registrada <em>em cada turno</em>. Cada palavra ocupa input tokens e influencia decisêo. Trate como prompt: claro, conciso, exemplos, "quando NêO usar".</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">name</strong><p class="text-xs text-neutral-400 mt-1">Verbo + objeto. <code>search_web</code>, <code>send_email</code>.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">description</strong><p class="text-xs text-neutral-400 mt-1">1-3 frases. Exemplo + quando NÃO usar.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">description</strong><p class="text-xs text-neutral-400 mt-1">1-3 frases. Exemplo + quando NêO usar.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">parameters</strong><p class="text-xs text-neutral-400 mt-1">JSON Schema. &lt;7 props. required estrito.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">execute</strong><p class="text-xs text-neutral-400 mt-1">async. Retorna ToolResult, nunca raise.</p></div>
 </div>
@@ -142,7 +142,7 @@ class ShellTool(Tool):
         "Comandos permitidos: ls, cat, head, tail, wc, grep, find, "
         "echo, pwd, date, df, du, git. "
         "Use para inspecionar arquivos, contar linhas, buscar padrões. "
-        "NÃO use para modificar arquivos (use file_write) nem para "
+        "NêO use para modificar arquivos (use file_write) nem para "
         "instalar pacotes."
     )
     parameters = {
@@ -200,7 +200,7 @@ class ShellTool(Tool):
             proc.kill()
             return ToolResult(output=None, error=f"timeout após {timeout_s}s")
         except FileNotFoundError:
-            return ToolResult(output=None, error=f"binário não encontrado: {binary}")
+            return ToolResult(output=None, error=f"binário nêo encontrado: {binary}")
 
         out = stdout.decode("utf-8", errors="replace")[:8000]
         if proc.returncode != 0:
@@ -213,10 +213,10 @@ class ShellTool(Tool):
 <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
 <h4 class="font-bold text-emerald-400 mb-3">✓ 4 defesas em camadas</h4>
 <ul class="space-y-2 text-sm text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>shlex.split</code> — parse seguro, não interpola.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Whitelist</strong> de binário, não blacklist.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>shlex.split</code> — parse seguro, nêo interpola.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Whitelist</strong> de binário, nêo blacklist.</span></li>
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Bloqueio explícito de <code>; &amp;&amp; | &gt; ` $()</code>.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>create_subprocess_exec</code> (não <code>_shell</code>) + timeout + cwd escopado.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>create_subprocess_exec</code> (nêo <code>_shell</code>) + timeout + cwd escopado.</span></li>
 </ul>
 </div>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
@@ -231,14 +231,14 @@ class ShellTool(Tool):
 </div>
 
 <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Produção real pede mais</h3>
-<p class="text-neutral-300 text-sm">Em produção séria, rode dentro de <code>firejail</code>, container ou microVM (Firecracker). Whitelist é primeira linha; isolamento de kernel é a segunda. Sem as duas, está apostando.</p>
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Produçêo real pede mais</h3>
+<p class="text-neutral-300 text-sm">Em produçêo séria, rode dentro de <code>firejail</code>, container ou microVM (Firecracker). Whitelist é primeira linha; isolamento de kernel é a segunda. Sem as duas, está apostando.</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Whitelist &lt; 20</strong><p class="text-xs text-neutral-400 mt-1">Cada binário liberado é superfície de risco.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Read-only first</strong><p class="text-xs text-neutral-400 mt-1">Comece sem mv, rm, cp. Adicione com cautela.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Output truncado</strong><p class="text-xs text-neutral-400 mt-1">8KB chega. <code>find /</code> não estoura contexto.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Output truncado</strong><p class="text-xs text-neutral-400 mt-1">8KB chega. <code>find /</code> nêo estoura contexto.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">cwd escopado</strong><p class="text-xs text-neutral-400 mt-1">Sempre <code>session.workspace</code>, nunca <code>/</code>.</p></div>
 </div>
 </section>
@@ -247,7 +247,7 @@ class ShellTool(Tool):
 <section id="topico-3" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🌐 WebFetchTool — httpx + html2text</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Agente que não acessa a web está cego. Mas <code>requests.get(url).text</code> joga 200KB de HTML, CSS, JS no contexto e queima dinheiro. Solução: <code>httpx</code> async + <code>html2text</code> pra extrair só o conteúdo textual + limites duros.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Agente que nêo acessa a web está cego. Mas <code>requests.get(url).text</code> joga 200KB de HTML, CSS, JS no contexto e queima dinheiro. Soluçêo: <code>httpx</code> async + <code>html2text</code> pra extrair só o conteúdo textual + limites duros.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
 <pre class="code-box text-neutral-300 overflow-x-auto"><code>import httpx
@@ -264,8 +264,8 @@ class WebFetchTool(Tool):
         "Baixa o conteúdo textual de uma URL HTTP/HTTPS pública. "
         "Retorna o texto extraído (sem HTML/JS/CSS), até 12000 chars. "
         "Use para ler artigos, docs, releases. "
-        "NÃO use para baixar arquivos binários, fazer login, ou "
-        "acessar APIs (use http_post). Não segue mais de 5 redirects."
+        "NêO use para baixar arquivos binários, fazer login, ou "
+        "acessar APIs (use http_post). Nêo segue mais de 5 redirects."
     )
     parameters = {
         "type": "object",
@@ -319,7 +319,7 @@ class WebFetchTool(Tool):
             text = r.text
         else:
             return ToolResult(output=None,
-                              error=f"content-type não-textual: {ctype}")
+                              error=f"content-type nêo-textual: {ctype}")
 
         return ToolResult(
             output=text[:12000],
@@ -333,15 +333,15 @@ class WebFetchTool(Tool):
 
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> SSRF — o ataque que ninguém vê chegar</h3>
-<p class="text-neutral-300 text-sm">Sem bloqueio de <code>169.254.169.254</code>, o agente consegue ler metadata da instância AWS (incluindo IAM credentials). Sem bloqueio de <code>localhost</code>, ele lê seu Redis, Postgres, painel admin interno. Block list <strong>sempre</strong>, plus DNS rebinding protection em produção séria.</p>
+<p class="text-neutral-300 text-sm">Sem bloqueio de <code>169.254.169.254</code>, o agente consegue ler metadata da instância AWS (incluindo IAM credentials). Sem bloqueio de <code>localhost</code>, ele lê seu Redis, Postgres, painel admin interno. Block list <strong>sempre</strong>, plus DNS rebinding protection em produçêo séria.</p>
 </div>
 
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Por que User-Agent realista importa</h3>
 <ul class="space-y-2 text-neutral-300 text-sm">
 <li><strong class="text-blue-400">Cloudflare/Akamai</strong> bloqueiam UA vazio ou "python-httpx/0.27".</li>
-<li><strong class="text-blue-400">Identificação honesta:</strong> nome do produto + contato. Webmaster sabe pra quem reclamar (e não bloqueia preventivamente).</li>
-<li><strong class="text-blue-400">robots.txt:</strong> respeite. Implementação de respeito é 10 linhas e evita C&amp;D no e-mail.</li>
+<li><strong class="text-blue-400">Identificaçêo honesta:</strong> nome do produto + contato. Webmaster sabe pra quem reclamar (e nêo bloqueia preventivamente).</li>
+<li><strong class="text-blue-400">robots.txt:</strong> respeite. Implementaçêo de respeito é 10 linhas e evita C&amp;D no e-mail.</li>
 </ul>
 </div>
 
@@ -357,7 +357,7 @@ class WebFetchTool(Tool):
 <section id="topico-4" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📅 CalendarTool — Google Calendar OAuth</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Aqui mora dinheiro real: agente que marca reunião pro cliente, lê agenda antes de responder, agenda follow-up sozinho. OAuth refresh token guardado por user → cada operação age <em>como aquele user específico</em>. Sem isso, não tem produto B2C.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Aqui mora dinheiro real: agente que marca reuniêo pro cliente, lê agenda antes de responder, agenda follow-up sozinho. OAuth refresh token guardado por user → cada operaçêo age <em>como aquele user específico</em>. Sem isso, nêo tem produto B2C.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
 <pre class="code-box text-neutral-300 overflow-x-auto"><code>from datetime import datetime, timezone
@@ -373,12 +373,12 @@ class CalendarTool(Tool):
     name = "create_calendar_event"
     description = (
         "Cria evento no Google Calendar primário do usuário. "
-        "Use quando o usuário pede 'agenda', 'marca', 'cria reunião'. "
+        "Use quando o usuário pede 'agenda', 'marca', 'cria reuniêo'. "
         "Datas devem estar em ISO 8601 com timezone "
         "(ex: '2026-05-20T14:00:00-03:00'). "
-        "NÃO use para apenas listar eventos (use list_calendar_events) "
+        "NêO use para apenas listar eventos (use list_calendar_events) "
         "nem para editar evento existente (use update_calendar_event). "
-        "Requer aprovação humana antes de gravar."
+        "Requer aprovaçêo humana antes de gravar."
     )
     parameters = {
         "type": "object",
@@ -389,7 +389,7 @@ class CalendarTool(Tool):
             "end_iso": {"type": "string",
                         "description": "Fim em ISO 8601 com timezone"},
             "description": {"type": "string",
-                            "description": "Descrição opcional"},
+                            "description": "Descriçêo opcional"},
             "attendees": {
                 "type": "array",
                 "items": {"type": "string", "format": "email"},
@@ -402,7 +402,7 @@ class CalendarTool(Tool):
     requires_approval = True  # human-in-the-loop
 
     def __init__(self, token_store):
-        self.token_store = token_store  # injeção: lê/escreve refresh tokens
+        self.token_store = token_store  # injeçêo: lê/escreve refresh tokens
 
     def _creds_for(self, user_id: str) -&gt; Credentials | None:
         raw = self.token_store.get(user_id, provider="google")
@@ -427,7 +427,7 @@ class CalendarTool(Tool):
 
     async def execute(self, session, summary: str, start_iso: str, end_iso: str,
                       description: str = "", attendees: list[str] | None = None) -&gt; ToolResult:
-        # Validação de data antes da API
+        # Validaçêo de data antes da API
         try:
             start = datetime.fromisoformat(start_iso)
             end = datetime.fromisoformat(end_iso)
@@ -438,12 +438,12 @@ class CalendarTool(Tool):
         if end &lt;= start:
             return ToolResult(output=None, error="end_iso deve ser depois de start_iso")
         if start &lt; datetime.now(timezone.utc):
-            return ToolResult(output=None, error="não agendamos no passado")
+            return ToolResult(output=None, error="nêo agendamos no passado")
 
         creds = self._creds_for(session.user.id)
         if not creds:
             return ToolResult(output=None,
-                              error="usuário não conectou Google Calendar. "
+                              error="usuário nêo conectou Google Calendar. "
                                     "Peça pra ele rodar /connect_google.")
 
         body = {
@@ -473,21 +473,21 @@ class CalendarTool(Tool):
 
 <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> requires_approval = True</h3>
-<p class="text-neutral-300 text-sm">Toda tool que <em>escreve</em> em sistema externo do usuário (calendar, email, banco) liga o flag. O agente loop (T2.2) intercepta antes do execute, manda mensagem "vou criar evento X em Y, confirma? (sim/não)" via channel. Sem isso, primeiro bug = e-mail enviado pro chefe errado.</p>
+<p class="text-neutral-300 text-sm">Toda tool que <em>escreve</em> em sistema externo do usuário (calendar, email, banco) liga o flag. O agente loop (T2.2) intercepta antes do execute, manda mensagem "vou criar evento X em Y, confirma? (sim/nêo)" via channel. Sem isso, primeiro bug = e-mail enviado pro chefe errado.</p>
 </div>
 
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> 3 erros que custam dinheiro</h3>
 <ul class="space-y-2 text-neutral-300 text-sm">
 <li>1. <strong>Refresh token em variável de ambiente.</strong> Funciona pra 1 user. Falha em 2. Sempre por-user, sempre em DB criptografado.</li>
-<li>2. <strong>Não refresh antes de cada chamada.</strong> Access token Google dura 1h. Sem refresh, 60% das tool calls falham aleatoriamente.</li>
-<li>3. <strong>sendUpdates="none".</strong> Convidados não recebem nada → cliente reclama que ferramenta "não funciona".</li>
+<li>2. <strong>Nêo refresh antes de cada chamada.</strong> Access token Google dura 1h. Sem refresh, 60% das tool calls falham aleatoriamente.</li>
+<li>3. <strong>sendUpdates="none".</strong> Convidados nêo recebem nada → cliente reclama que ferramenta "nêo funciona".</li>
 </ul>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Token por user</strong><p class="text-xs text-neutral-400 mt-1">token_store(user_id, provider).</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Validação antes da API</strong><p class="text-xs text-neutral-400 mt-1">Economiza quota e dá erro claro.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Validaçêo antes da API</strong><p class="text-xs text-neutral-400 mt-1">Economiza quota e dá erro claro.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">requires_approval</strong><p class="text-xs text-neutral-400 mt-1">Write external = sempre confirma.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">HttpError captura</strong><p class="text-xs text-neutral-400 mt-1">429 (quota) ≠ 401 (token morto).</p></div>
 </div>
@@ -497,7 +497,7 @@ class CalendarTool(Tool):
 <section id="topico-5" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">📁 FileTool — chroot via pathlib.is_relative_to</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Agente precisa ler e escrever arquivos. Sem isolamento, qualquer <code>path="../../etc/passwd"</code> vira incidente. Solução robusta: cada user tem <code>workspace_root</code>, todo path é resolvido e <code>is_relative_to</code> verifica que ainda está dentro. Bloqueia <code>..</code>, symlink escape, absolute path injection.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Agente precisa ler e escrever arquivos. Sem isolamento, qualquer <code>path="../../etc/passwd"</code> vira incidente. Soluçêo robusta: cada user tem <code>workspace_root</code>, todo path é resolvido e <code>is_relative_to</code> verifica que ainda está dentro. Bloqueia <code>..</code>, symlink escape, absolute path injection.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
 <pre class="code-box text-neutral-300 overflow-x-auto"><code>from pathlib import Path
@@ -523,7 +523,7 @@ class FileWriteTool(Tool):
     name = "file_write"
     description = (
         "Escreve conteúdo textual em arquivo dentro do workspace do usuário. "
-        "Caminho sempre relativo (ex: 'notas/ideia.md', NÃO '/tmp/x' nem "
+        "Caminho sempre relativo (ex: 'notas/ideia.md', NêO '/tmp/x' nem "
         "'../x'). Sobrescreve se existir. Cria diretórios pais. "
         "Limite: 1MB por chamada. Use file_append para somar a arquivo "
         "existente sem sobrescrever."
@@ -590,9 +590,9 @@ class FileReadTool(Tool):
         if target is None:
             return ToolResult(output=None, error="path inválido ou fora do workspace")
         if not target.exists():
-            return ToolResult(output=None, error=f"não existe: {path}")
+            return ToolResult(output=None, error=f"nêo existe: {path}")
         if not target.is_file():
-            return ToolResult(output=None, error=f"não é arquivo: {path}")
+            return ToolResult(output=None, error=f"nêo é arquivo: {path}")
         try:
             data = target.read_bytes()
         except OSError as e:
@@ -600,7 +600,7 @@ class FileReadTool(Tool):
         try:
             text = data[:MAX_READ_BYTES].decode("utf-8")
         except UnicodeDecodeError:
-            return ToolResult(output=None, error="arquivo binário não suportado")
+            return ToolResult(output=None, error="arquivo binário nêo suportado")
         truncated = len(data) &gt; MAX_READ_BYTES
         return ToolResult(
             output=text + ("\n[...truncado]" if truncated else ""),
@@ -609,8 +609,8 @@ class FileReadTool(Tool):
 </div>
 
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> Por que <code>is_relative_to</code> e não startswith</h3>
-<p class="text-neutral-300 text-sm">String <code>"/home/user1"</code>.startswith(<code>"/home/user"</code>) = True → acabou de vazar acesso a <code>/home/user2/...</code>. <code>is_relative_to</code> compara <em>componentes de path</em>, não substring. E <code>resolve()</code> primeiro força a expansão de symlinks. As duas juntas bloqueiam todos os ataques conhecidos de path traversal.</p>
+<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> Por que <code>is_relative_to</code> e nêo startswith</h3>
+<p class="text-neutral-300 text-sm">String <code>"/home/user1"</code>.startswith(<code>"/home/user"</code>) = True → acabou de vazar acesso a <code>/home/user2/...</code>. <code>is_relative_to</code> compara <em>componentes de path</em>, nêo substring. E <code>resolve()</code> primeiro força a expansêo de symlinks. As duas juntas bloqueiam todos os ataques conhecidos de path traversal.</p>
 </div>
 
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
@@ -626,7 +626,7 @@ class FileReadTool(Tool):
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">resolve() obrigatório</strong><p class="text-xs text-neutral-400 mt-1">Sem ele, symlink escape passa.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Limite de bytes</strong><p class="text-xs text-neutral-400 mt-1">Sem isso, agente enche disco em 1 turn.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">UTF-8 only</strong><p class="text-xs text-neutral-400 mt-1">Binário no contexto não ajuda LLM.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">UTF-8 only</strong><p class="text-xs text-neutral-400 mt-1">Binário no contexto nêo ajuda LLM.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Workspace por user</strong><p class="text-xs text-neutral-400 mt-1"><code>/data/ws/{user_id}/</code>. Isolamento default.</p></div>
 </div>
 </section>
@@ -635,7 +635,7 @@ class FileReadTool(Tool):
 <section id="topico-6" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🧠 Padrões que tornam tool clara pro LLM</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Tool tecnicamente correta + description ruim = tool nunca chamada (ou chamada errado). O LLM não consulta seu README — ele lê <em>só</em> o que você expõe via schema. Tratá-lo como dev júnior recém-contratado funciona: dá exemplo, diz quando não usar, mostra formato de input.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Tool tecnicamente correta + description ruim = tool nunca chamada (ou chamada errado). O LLM nêo consulta seu README — ele lê <em>só</em> o que você expõe via schema. Tratá-lo como dev júnior recém-contratado funciona: dá exemplo, diz quando nêo usar, mostra formato de input.</p>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
@@ -647,19 +647,19 @@ Datas em ISO 8601 com timezone
 Retorna até 50 eventos, mais recentes
 primeiro. Use para 'o que tem hoje',
 'agenda da semana', 'reuniões com X'.
-NÃO use para criar evento
+NêO use para criar evento
 (use create_calendar_event)."""</pre>
 </div>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
 <h4 class="font-bold text-red-400 mb-3">✗ Description ruim</h4>
 <pre class="code-box text-xs text-neutral-300 whitespace-pre-wrap">"""Calendar tool."""
 
-→ LLM não sabe o que faz
+→ LLM nêo sabe o que faz
 → Chama em situações erradas
 → Passa parâmetro em formato errado
 → Confunde com outras tools de calendar
 → Você gasta dias debugando "por que
-   o agente não usa minha tool nova"</pre>
+   o agente nêo usa minha tool nova"</pre>
 </div>
 </div>
 
@@ -668,32 +668,32 @@ NÃO use para criar evento
 <ul class="space-y-3 text-neutral-300 text-sm">
 <li><strong class="text-blue-400">1. Nome genérico.</strong> <code>process</code>, <code>handle</code>, <code>do_it</code>. Corrija: verbo + objeto (<code>extract_invoice_total</code>).</li>
 <li><strong class="text-blue-400">2. Description sem exemplo.</strong> LLM aprende por exemplo melhor que por regra. Sempre inclua 1.</li>
-<li><strong class="text-blue-400">3. Description sem "quando NÃO usar".</strong> Tools concorrentes (ex: 3 tools de email) confundem o LLM. Diga explicitamente a diferença.</li>
+<li><strong class="text-blue-400">3. Description sem "quando NêO usar".</strong> Tools concorrentes (ex: 3 tools de email) confundem o LLM. Diga explicitamente a diferença.</li>
 <li><strong class="text-blue-400">4. Mais de 7 parâmetros.</strong> Divida em 2 tools (ex: <code>create_event_simple</code> + <code>update_event_advanced</code>).</li>
 <li><strong class="text-blue-400">5. Parâmetros sem description.</strong> O LLM adivinha o formato e erra. Cada property leva <code>description</code> com exemplo.</li>
 <li><strong class="text-blue-400">6. Required frouxo.</strong> Tudo optional = LLM chama sem args. Marque required estrito + <code>additionalProperties: false</code>.</li>
-<li><strong class="text-blue-400">7. Output enorme.</strong> Truncar não é opcional. 4-12KB. Páginas grandes viram <code>file_write</code> + caminho devolvido.</li>
+<li><strong class="text-blue-400">7. Output enorme.</strong> Truncar nêo é opcional. 4-12KB. Páginas grandes viram <code>file_write</code> + caminho devolvido.</li>
 <li><strong class="text-blue-400">8. Erros como exception.</strong> Tool nunca raise. Sempre <code>ToolResult(error="...")</code> com mensagem que o LLM consegue ler e ajustar.</li>
 </ul>
 </div>
 
 <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Teste empírico de description</h3>
-<p class="text-neutral-300 text-sm">Após escrever a description, rode 20 prompts mistos (alguns que <em>devem</em> chamar a tool, outros que <em>não devem</em>) contra o agente em modo dry-run. Conte: precision (% das chamadas que eram apropriadas) e recall (% dos casos onde devia chamar e chamou). Abaixo de 80/80 = reescreva a description antes de codar outra tool.</p>
+<p class="text-neutral-300 text-sm">Após escrever a description, rode 20 prompts mistos (alguns que <em>devem</em> chamar a tool, outros que <em>nêo devem</em>) contra o agente em modo dry-run. Conte: precision (% das chamadas que eram apropriadas) e recall (% dos casos onde devia chamar e chamou). Abaixo de 80/80 = reescreva a description antes de codar outra tool.</p>
 </div>
 
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Mensagem de erro fala com o LLM, não com o user</h3>
+<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Mensagem de erro fala com o LLM, nêo com o user</h3>
 <pre class="code-box text-xs text-neutral-300">✗ error="Internal error 0x8021"           ← LLM trava
 ✗ error="Exception in module foo line 22"  ← LLM trava
 ✓ error="email inválido. use formato user@dominio.com"
 ✓ error="datas precisam de timezone (ex: -03:00)"
-✓ error="user não conectou Google. peça /connect_google"</pre>
-<p class="text-neutral-300 text-sm mt-3">O LLM lê a mensagem e <em>tenta de novo com a correção</em>. Mensagem útil = tool se auto-recupera. Mensagem técnica = agente desiste e responde "houve um erro" pro user.</p>
+✓ error="user nêo conectou Google. peça /connect_google"</pre>
+<p class="text-neutral-300 text-sm mt-3">O LLM lê a mensagem e <em>tenta de novo com a correçêo</em>. Mensagem útil = tool se auto-recupera. Mensagem técnica = agente desiste e responde "houve um erro" pro user.</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">1 tool = 1 verbo</strong><p class="text-xs text-neutral-400 mt-1">Se faz 2 coisas, são 2 tools.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">1 tool = 1 verbo</strong><p class="text-xs text-neutral-400 mt-1">Se faz 2 coisas, sêo 2 tools.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Exemplo na description</strong><p class="text-xs text-neutral-400 mt-1">"Ex: pattern='*.md'" vale por 100 palavras.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Erro = ToolResult</strong><p class="text-xs text-neutral-400 mt-1">Nunca raise. Mensagem actionable.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Teste 20 prompts</strong><p class="text-xs text-neutral-400 mt-1">Precision e recall &gt; 80% antes de shippar.</p></div>
@@ -709,8 +709,8 @@ NÃO use para criar evento
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">ShellTool sem whitelist + timeout = RCE.</strong><span class="text-neutral-400"> Whitelist binário, <code>create_subprocess_exec</code>, bloqueio de metacaracteres, cwd escopado.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">WebFetch sem SSRF defense = leak de IAM credentials.</strong><span class="text-neutral-400"> Bloqueie localhost, 169.254.169.254, .internal. UA realista.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Calendar requer OAuth por user + refresh + requires_approval.</strong><span class="text-neutral-400"> Sem isso, vira "ferramenta que funciona às vezes" — que é a pior categoria.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">FileTool com <code>resolve()</code> + <code>is_relative_to()</code>.</strong><span class="text-neutral-400"> startswith não basta — symlinks escapam.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Description é system prompt parcial.</strong><span class="text-neutral-400"> Exemplo + quando NÃO usar + mensagens de erro actionable. Teste com 20 prompts.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">FileTool com <code>resolve()</code> + <code>is_relative_to()</code>.</strong><span class="text-neutral-400"> startswith nêo basta — symlinks escapam.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Description é system prompt parcial.</strong><span class="text-neutral-400"> Exemplo + quando NêO usar + mensagens de erro actionable. Teste com 20 prompts.</span></div></div>
 </div>
 <div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3><p class="text-neutral-300">2.6 — Empacotar e operar (Docker, healthcheck, logging estruturado, deploy em VPS de R$30)</p></div>
 <div class="flex flex-col sm:flex-row gap-4">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 3.2 — Identidade & sessão | New Agentic OS</title>
+  <title>Módulo 3.2 — Identidade & sessêo | New Agentic OS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -112,9 +112,9 @@
   <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.2</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🪪 Identidade & sessão</h1>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🪪 Identidade & sessêo</h1>
       <p class="text-lg text-neutral-400 max-w-3xl">
-        Quem é o user, onde mora, qual é o token dele, qual é o estado <em>desta</em> requisição —
+        Quem é o user, onde mora, qual é o token dele, qual é o estado <em>desta</em> requisiçêo —
         e como tudo isso vive sem colidir entre 10 mil clientes simultâneos. Schema, código e LGPD.
       </p>
       <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
@@ -171,9 +171,9 @@ CREATE INDEX idx_users_email ON users(email) WHERE deleted_at IS NULL;</pre>
         <div class="bg-gradient-to-br from-purple-900/20 to-dark-800 rounded-xl border border-purple-500/30 p-6">
           <h4 class="font-bold text-purple-400 mb-3">✓ Fazer: UUID v4 como ID</h4>
           <ul class="space-y-2 text-sm text-neutral-300">
-            <li>✓ Não enumerável — atacante não adivinha o próximo.</li>
-            <li>✓ Geração client-side ou server-side, mesma forma.</li>
-            <li>✓ Funciona em sistema distribuído sem coordenação.</li>
+            <li>✓ Nêo enumerável — atacante nêo adivinha o próximo.</li>
+            <li>✓ Geraçêo client-side ou server-side, mesma forma.</li>
+            <li>✓ Funciona em sistema distribuído sem coordenaçêo.</li>
             <li>✓ Aceito direto como nome de pasta no FS.</li>
           </ul>
         </div>
@@ -181,8 +181,8 @@ CREATE INDEX idx_users_email ON users(email) WHERE deleted_at IS NULL;</pre>
           <h4 class="font-bold text-red-400 mb-3">✗ Evitar: autoincrement</h4>
           <ul class="space-y-2 text-sm text-neutral-300">
             <li>✗ <strong>ID enumeration attack:</strong> /user/1, /user/2, /user/3 vaza base inteira.</li>
-            <li>✗ Migração entre bancos vira pesadelo (colisão de IDs).</li>
-            <li>✗ Não dá pra criar user offline (precisa do servidor pra alocar ID).</li>
+            <li>✗ Migraçêo entre bancos vira pesadelo (colisêo de IDs).</li>
+            <li>✗ Nêo dá pra criar user offline (precisa do servidor pra alocar ID).</li>
             <li>✗ Revela quantos clientes você tem ("sou o user 47").</li>
           </ul>
         </div>
@@ -214,8 +214,8 @@ CREATE INDEX idx_users_email ON users(email) WHERE deleted_at IS NULL;</pre>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Cada user precisa do <strong class="text-purple-400">seu próprio diretório raiz</strong> —
-        para tokens, cache, anexos, logs. Convenção simples: <code class="bg-dark-700 px-1 rounded">~/.app/users/&lt;uuid&gt;/</code>.
-        Sem isso, você acaba com tudo num <code>/tmp</code> que vaza entre clientes na próxima reinicialização.
+        para tokens, cache, anexos, logs. Convençêo simples: <code class="bg-dark-700 px-1 rounded">~/.app/users/&lt;uuid&gt;/</code>.
+        Sem isso, você acaba com tudo num <code>/tmp</code> que vaza entre clientes na próxima reinicializaçêo.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -241,7 +241,7 @@ UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[
 
 def user_workspace(user_id: str) -> Path:
     """Retorna ~/.app/users/&lt;uuid&gt;/, criando se necessário.
-    Levanta ValueError se user_id não for UUID v4 — bloqueia path traversal."""
+    Levanta ValueError se user_id nêo for UUID v4 — bloqueia path traversal."""
     if not UUID_RE.match(user_id):
         raise ValueError(f"user_id inválido: {user_id!r}")
     ws = Path.home() / ".app" / "users" / user_id
@@ -253,14 +253,14 @@ def user_workspace(user_id: str) -> Path:
         <h3 class="text-red-400 font-semibold mb-2 flex items-center"><span class="mr-2">🚨</span> Alerta: path traversal</h3>
         <p class="text-neutral-300 text-sm">
           Sem validar UUID, <code class="bg-dark-700 px-1 rounded">user_id = "../../etc/passwd"</code>
-          vira <code>~/.app/users/../../etc/passwd</code>. O regex acima rejeita qualquer coisa que não seja
+          vira <code>~/.app/users/../../etc/passwd</code>. O regex acima rejeita qualquer coisa que nêo seja
           UUID v4 canônico — <strong class="text-red-400">é a primeira linha de defesa</strong>.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">1 user = 1 pasta</strong><p class="text-xs text-neutral-400 mt-1">Backup, delete e migração ficam triviais.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">mode 0700</strong><p class="text-xs text-neutral-400 mt-1">Só o processo do app lê. Não confie no FS.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">1 user = 1 pasta</strong><p class="text-xs text-neutral-400 mt-1">Backup, delete e migraçêo ficam triviais.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">mode 0700</strong><p class="text-xs text-neutral-400 mt-1">Só o processo do app lê. Nêo confie no FS.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Validar UUID</strong><p class="text-xs text-neutral-400 mt-1">Bloqueia traversal antes do mkdir.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Cota por pasta</strong><p class="text-xs text-neutral-400 mt-1">du -sh no cron evita user "esponja".</p></div>
       </div>
@@ -270,13 +270,13 @@ def user_workspace(user_id: str) -> Path:
     <section id="topico-3" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">🔐 Auth-profiles (lição openclaw)</h2>
+        <h2 class="text-2xl font-bold">🔐 Auth-profiles (liçêo openclaw)</h2>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Um user pode ter <strong class="text-purple-400">N identidades externas</strong>: Google pessoal,
         Google corporativo, Notion do cliente A, Notion do cliente B. Cada um vira um <em>auth-profile</em>.
-        Lição que aprendemos no openclaw: <strong>nunca</strong> achatar tudo num token só — vira
+        Liçêo que aprendemos no openclaw: <strong>nunca</strong> achatar tudo num token só — vira
         impossível trocar de cliente sem reautenticar.
       </p>
 
@@ -315,7 +315,7 @@ def user_workspace(user_id: str) -> Path:
 <pre class="code-box">from cryptography.fernet import Fernet
 import json, os
 
-KEY = os.environ["AUTH_FERNET_KEY"].encode()  # rotação por env
+KEY = os.environ["AUTH_FERNET_KEY"].encode()  # rotaçêo por env
 fernet = Fernet(KEY)
 
 def save_token(user_id: str, provider: str, profile: str, token: dict) -> None:
@@ -345,24 +345,24 @@ def save_token(user_id: str, provider: str, profile: str, token: dict) -> None:
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Fernet ≠ KMS</strong><p class="text-xs text-neutral-400 mt-1">Bom pra começar. Em produção sénior, migrar pra AWS KMS ou Vault.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">chmod 600</strong><p class="text-xs text-neutral-400 mt-1">Defesa em camadas: encriptado + permissão de FS.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">default_profile</strong><p class="text-xs text-neutral-400 mt-1">UX: quando o user não escolhe, qual usar.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Rotação de KEY</strong><p class="text-xs text-neutral-400 mt-1">Suporte a múltiplas keys ativas (MultiFernet).</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Fernet ≠ KMS</strong><p class="text-xs text-neutral-400 mt-1">Bom pra começar. Em produçêo sénior, migrar pra AWS KMS ou Vault.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">chmod 600</strong><p class="text-xs text-neutral-400 mt-1">Defesa em camadas: encriptado + permissêo de FS.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">default_profile</strong><p class="text-xs text-neutral-400 mt-1">UX: quando o user nêo escolhe, qual usar.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Rotaçêo de KEY</strong><p class="text-xs text-neutral-400 mt-1">Suporte a múltiplas keys ativas (MultiFernet).</p></div>
       </div>
     </section>
 
-    <!-- TOPICO 4 — Sessão por request -->
+    <!-- TOPICO 4 — Sessêo por request -->
     <section id="topico-4" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">🧵 Sessão por request (contextvars)</h2>
+        <h2 class="text-2xl font-bold">🧵 Sessêo por request (contextvars)</h2>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Cada requisição precisa de um <strong class="text-purple-400">objeto Session imutável</strong> que carrega
+        Cada requisiçêo precisa de um <strong class="text-purple-400">objeto Session imutável</strong> que carrega
         user, request_id, profile escolhido e timestamps. <code class="bg-dark-700 px-1 rounded">contextvars</code> da stdlib
-        propaga isso por toda a chain async <em>sem</em> passar parâmetro manualmente em cada função.
+        propaga isso por toda a chain async <em>sem</em> passar parâmetro manualmente em cada funçêo.
       </p>
 
       <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
@@ -385,7 +385,7 @@ _current: ContextVar[Session | None] = ContextVar("session", default=None)
 def current_session() -> Session:
     s = _current.get()
     if s is None:
-        raise RuntimeError("Nenhuma sessão ativa — chame within_session() antes.")
+        raise RuntimeError("Nenhuma sessêo ativa — chame within_session() antes.")
     return s
 
 async def within_session(user_id: str, handler, *args, **kwargs):
@@ -404,7 +404,7 @@ async def within_session(user_id: str, handler, *args, **kwargs):
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
         <h3 class="text-primary font-semibold mb-2 flex items-center"><span class="mr-2">💡</span> Tip: frozen=True evita race em async</h3>
         <p class="text-neutral-300 text-sm">
-          <code class="bg-dark-700 px-1 rounded">@dataclass(frozen=True)</code> bloqueia mutação após a criação.
+          <code class="bg-dark-700 px-1 rounded">@dataclass(frozen=True)</code> bloqueia mutaçêo após a criaçêo.
           Em código async, qualquer tarefa que tente <code>sess.user_id = "outro"</code> levanta
           <code>FrozenInstanceError</code>. Combinado com <code>contextvars</code> (que isola por task),
           você ganha imunidade a vazamento de estado entre clientes — sem mutex, sem lock.
@@ -427,7 +427,7 @@ async def _process(msg):
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">frozen=True</strong><p class="text-xs text-neutral-400 mt-1">Imutável. Sem race em async.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">contextvars</strong><p class="text-xs text-neutral-400 mt-1">Isola por asyncio.Task automaticamente.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">request_id</strong><p class="text-xs text-neutral-400 mt-1">Cola logs, métricas e traces da mesma req.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">try/finally reset</strong><p class="text-xs text-neutral-400 mt-1">Sem vazar sessão pra próxima task no pool.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">try/finally reset</strong><p class="text-xs text-neutral-400 mt-1">Sem vazar sessêo pra próxima task no pool.</p></div>
       </div>
     </section>
 
@@ -476,7 +476,7 @@ async def on_start(user_id: str, text: str) -> str:
 
     if state == OnboardingState.ASKED_EMAIL:
         if "@" not in text:
-            return "Hmm, isso não parece um email. Tente de novo."
+            return "Hmm, isso nêo parece um email. Tente de novo."
         await db.update_user(user_id, email=text.strip().lower())
         await db.set_state(user_id, OnboardingState.ASKED_AUTH)
         return PROMPTS[OnboardingState.ASKED_EMAIL]
@@ -495,7 +495,7 @@ async def on_start(user_id: str, text: str) -> str:
           <h4 class="font-bold text-purple-400 mb-3">✓ Por que state machine</h4>
           <ul class="space-y-2 text-sm text-neutral-300">
             <li>✓ Cada turno é idempotente — se cair, retoma do mesmo estado.</li>
-            <li>✓ Validação local (email tem @?) antes de gastar token de LLM.</li>
+            <li>✓ Validaçêo local (email tem @?) antes de gastar token de LLM.</li>
             <li>✓ Onboarding fica auditável: você vê em qual passo o user desistiu.</li>
             <li>✓ A/B testar 1 passo de cada vez é trivial.</li>
           </ul>
@@ -503,7 +503,7 @@ async def on_start(user_id: str, text: str) -> str:
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
           <h4 class="font-bold text-red-400 mb-3">✗ Evite: prompt "conte tudo"</h4>
           <ul class="space-y-2 text-sm text-neutral-300">
-            <li>✗ LLM inventa campos que o user não disse.</li>
+            <li>✗ LLM inventa campos que o user nêo disse.</li>
             <li>✗ Sem checkpoint — se o user fechar, perde tudo.</li>
             <li>✗ Difícil cobrar campo obrigatório que veio vazio.</li>
             <li>✗ Latência alta no primeiro turno = abandono.</li>
@@ -512,7 +512,7 @@ async def on_start(user_id: str, text: str) -> str:
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Estado em DB</strong><p class="text-xs text-neutral-400 mt-1">Não em memória. Sobrevive a restart.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Estado em DB</strong><p class="text-xs text-neutral-400 mt-1">Nêo em memória. Sobrevive a restart.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Idempotência</strong><p class="text-xs text-neutral-400 mt-1">Mesma msg duas vezes = mesmo resultado.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Funil mensurável</strong><p class="text-xs text-neutral-400 mt-1">Conte users em cada state diariamente.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">/start sempre</strong><p class="text-xs text-neutral-400 mt-1">Comando reseta o wizard se quiser refazer.</p></div>
@@ -528,19 +528,19 @@ async def on_start(user_id: str, text: str) -> str:
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Logout é fácil (apaga session). <strong class="text-purple-400">Delete account é caro</strong> —
-        mas obrigatório. LGPD art. 18 dá ao titular o direito de eliminação dos dados pessoais.
-        Padrão correto: <em>soft delete imediato</em> + <em>hard delete em 15 dias</em> (janela de undo + auditoria).
+        mas obrigatório. LGPD art. 18 dá ao titular o direito de eliminaçêo dos dados pessoais.
+        Padrêo correto: <em>soft delete imediato</em> + <em>hard delete em 15 dias</em> (janela de undo + auditoria).
       </p>
 
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-blue-400 font-semibold mb-3 flex items-center"><span class="mr-2">📚</span> Dado: LGPD art. 18, §3º</h3>
         <p class="text-neutral-300 text-sm mb-2">
           O controlador tem <strong class="text-blue-400">15 dias</strong> para responder a um pedido de
-          eliminação. A ANPD vem multando empresas que ignoram o prazo — multa pode chegar a
-          <strong class="text-blue-400">2% do faturamento</strong> (até R$ 50 milhões por infração).
+          eliminaçêo. A ANPD vem multando empresas que ignoram o prazo — multa pode chegar a
+          <strong class="text-blue-400">2% do faturamento</strong> (até R$ 50 milhões por infraçêo).
         </p>
         <p class="text-neutral-400 text-xs">
-          Fonte: Lei 13.709/2018, art. 18, II + IV; Resolução CD/ANPD nº 4/2023 sobre sanções.
+          Fonte: Lei 13.709/2018, art. 18, II + IV; Resoluçêo CD/ANPD nº 4/2023 sobre sanções.
         </p>
       </div>
 
@@ -552,7 +552,7 @@ from datetime import datetime, timedelta
 SOFT_DELETE_TTL = timedelta(days=15)  # janela de undo + auditoria
 
 async def delete_account(user_id: str, reason: str = "user_request") -> None:
-    """Fase 1: soft delete imediato. User não consegue mais logar."""
+    """Fase 1: soft delete imediato. User nêo consegue mais logar."""
     await db.execute(
         "UPDATE users SET deleted_at = ?, email = ? WHERE id = ?",
         (datetime.utcnow(), f"deleted+{user_id}@example.invalid", user_id),
@@ -603,9 +603,9 @@ async def purge_expired() -> int:
           <h4 class="font-bold text-red-400 mb-3">✗ Evite: DELETE direto</h4>
           <ul class="space-y-2 text-sm text-neutral-300">
             <li>✗ User clica errado e perde tudo na hora.</li>
-            <li>✗ Sem audit trail = você não prova que cumpriu LGPD.</li>
+            <li>✗ Sem audit trail = você nêo prova que cumpriu LGPD.</li>
             <li>✗ FK em cascata pode apagar dado de outro user por engano.</li>
-            <li>✗ Sem janela = suporte não consegue reverter fraude.</li>
+            <li>✗ Sem janela = suporte nêo consegue reverter fraude.</li>
           </ul>
         </div>
       </div>
@@ -633,8 +633,8 @@ async def purge_expired() -> int:
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📝</span> Resumo do módulo</h2>
         <div class="space-y-4 mb-8">
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">User model em 5 campos</strong><span class="text-neutral-400"> — UUID v4 (nunca autoincrement), email único, roles CSV, soft delete-aware.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Workspace por UUID</strong><span class="text-neutral-400"> — ~/.app/users/&lt;uuid&gt;/ com mode 0700 e validação regex contra path traversal.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Auth-profiles aninhados</strong><span class="text-neutral-400"> — providers/profiles, tokens Fernet, default_profile pra UX (lição openclaw).</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Workspace por UUID</strong><span class="text-neutral-400"> — ~/.app/users/&lt;uuid&gt;/ com mode 0700 e validaçêo regex contra path traversal.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Auth-profiles aninhados</strong><span class="text-neutral-400"> — providers/profiles, tokens Fernet, default_profile pra UX (liçêo openclaw).</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Session frozen + contextvars</strong><span class="text-neutral-400"> — imutável, isolado por task, request_id pra observabilidade.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">/start como state machine</strong><span class="text-neutral-400"> — checkpoint em DB, idempotente, funil mensurável passo a passo.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Delete em duas fases</strong><span class="text-neutral-400"> — soft imediato + hard em 15 dias (LGPD art. 18), audit log anonimizado.</span></div></div>

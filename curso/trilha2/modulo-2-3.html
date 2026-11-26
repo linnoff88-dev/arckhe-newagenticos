@@ -46,7 +46,7 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.3</span>
 <h1 class="text-3xl sm:text-4xl font-bold mb-4">💬 Canal Telegram em 50 linhas</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Do <code class="text-blue-400">/newbot</code> ao primeiro turno em produção em menos de 30 minutos. Long-polling, MarkdownV2, whitelist e voz — implementação concreta da abstração <code class="text-blue-400">Channel</code> que você desenhou no módulo anterior.</p>
+<p class="text-lg text-neutral-400 max-w-3xl">Do <code class="text-blue-400">/newbot</code> ao primeiro turno em produçêo em menos de 30 minutos. Long-polling, MarkdownV2, whitelist e voz — implementaçêo concreta da abstraçêo <code class="text-blue-400">Channel</code> que você desenhou no módulo anterior.</p>
 <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">70</div><div class="text-xs text-neutral-400">Minutos</div></div>
@@ -61,14 +61,14 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 <section id="topico-1" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🤖 @BotFather — token em 60 segundos</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Telegram é o único canal de chat onboardável em <strong class="text-blue-400">menos de 1 minuto</strong> sem aprovação de plataforma, sem business verification, sem revisão de app store. Você fala com um bot oficial chamado <strong class="text-blue-400">@BotFather</strong>, ele te devolve um token, e qualquer humano com celular pode mandar mensagem pro seu agente. Não tem rival nesse quesito — WhatsApp Business API leva semanas, Slack precisa de workspace, Discord precisa de servidor.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Telegram é o único canal de chat onboardável em <strong class="text-blue-400">menos de 1 minuto</strong> sem aprovaçêo de plataforma, sem business verification, sem revisêo de app store. Você fala com um bot oficial chamado <strong class="text-blue-400">@BotFather</strong>, ele te devolve um token, e qualquer humano com celular pode mandar mensagem pro seu agente. Nêo tem rival nesse quesito — WhatsApp Business API leva semanas, Slack precisa de workspace, Discord precisa de servidor.</p>
 
 <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📌</span> O ritual de 60 segundos</h3>
 <ol class="space-y-2 text-neutral-300 text-sm list-decimal list-inside">
 <li>Abra Telegram, busque <code class="bg-dark-700 px-1 rounded">@BotFather</code> (com ícone azul de verificado).</li>
 <li>Mande <code class="bg-dark-700 px-1 rounded">/newbot</code>.</li>
-<li>Digite o nome de exibição: <em>"Intelecto Dev"</em>.</li>
+<li>Digite o nome de exibiçêo: <em>"Intelecto Dev"</em>.</li>
 <li>Digite o handle único: precisa terminar em <code class="bg-dark-700 px-1 rounded">_bot</code> — ex: <code class="bg-dark-700 px-1 rounded">intelecto_nm_bot</code>.</li>
 <li>BotFather devolve algo como <code class="bg-dark-700 px-1 rounded">7842913847:AAH...</code>. Esse é o token.</li>
 <li>Imediatamente: copie pro <code class="bg-dark-700 px-1 rounded">.env</code> ou wizard Fernet. Nunca commite, nunca passe em chat público.</li>
@@ -76,7 +76,7 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 </div>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h4 class="font-semibold text-blue-400 mb-2 text-sm">Validação do token (1 curl):</h4>
+<h4 class="font-semibold text-blue-400 mb-2 text-sm">Validaçêo do token (1 curl):</h4>
 <pre class="code-box text-neutral-300 overflow-x-auto"><code>$ curl -s "https://api.telegram.org/bot${TG_TOKEN}/getMe" | jq
 
 {
@@ -116,14 +116,14 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 <section id="topico-2" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">🔁 Long-polling vs webhook — qual escolher</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Telegram Bot API te dá duas formas de receber mensagens. <strong class="text-blue-400">Long-polling</strong>: seu processo pergunta "tem novidade?" e fica aguardando até 50 segundos por uma resposta. <strong class="text-blue-400">Webhook</strong>: você cadastra uma URL HTTPS pública e o Telegram bate nela quando chega mensagem. Para a maioria dos casos do livro <em>intelecto</em>, a resposta é long-polling — e essa decisão sozinha economiza dias de devops.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Telegram Bot API te dá duas formas de receber mensagens. <strong class="text-blue-400">Long-polling</strong>: seu processo pergunta "tem novidade?" e fica aguardando até 50 segundos por uma resposta. <strong class="text-blue-400">Webhook</strong>: você cadastra uma URL HTTPS pública e o Telegram bate nela quando chega mensagem. Para a maioria dos casos do livro <em>intelecto</em>, a resposta é long-polling — e essa decisêo sozinha economiza dias de devops.</p>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
 <h4 class="font-bold text-emerald-400 mb-4">✓ Long-polling vence quando…</h4>
 <ul class="space-y-2 text-sm text-neutral-300">
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você roda no laptop, num droplet, num Raspberry — qualquer máquina <em>sem IP público</em>.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Não quer cuidar de certificado TLS / Let's Encrypt / proxy reverso.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Nêo quer cuidar de certificado TLS / Let's Encrypt / proxy reverso.</span></li>
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Volume baixo a médio (até ~30 msg/seg por bot).</span></li>
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quer deploy em &lt;1 dia sem firewall ticket no time de infra.</span></li>
 </ul>
@@ -171,10 +171,10 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">timeout=30</strong><p class="text-xs text-neutral-400 mt-1">Sweet spot. Maior = NAT mata conexão.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">timeout=30</strong><p class="text-xs text-neutral-400 mt-1">Sweet spot. Maior = NAT mata conexêo.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">allowed_updates</strong><p class="text-xs text-neutral-400 mt-1">Filtre tipos. Sem isso, vem CHAT_MEMBER, MY_CHAT_MEMBER, ruído.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">1 polling, 1 bot</strong><p class="text-xs text-neutral-400 mt-1">Dois processos polling o mesmo token = leitura intercalada e bugs.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Migração depois</strong><p class="text-xs text-neutral-400 mt-1">Trocar pra webhook é 1 setWebhook + deleteWebhook. Sem refactor.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Migraçêo depois</strong><p class="text-xs text-neutral-400 mt-1">Trocar pra webhook é 1 setWebhook + deleteWebhook. Sem refactor.</p></div>
 </div>
 </section>
 
@@ -182,7 +182,7 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 <section id="topico-3" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">📨 TelegramChannel implementando Channel</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">A classe abaixo é a <strong class="text-blue-400">implementação canônica</strong> do contrato <code>Channel</code> do módulo 2.2. Sem dependência de biblioteca python-telegram-bot — só <code>httpx.AsyncClient</code> direto na Bot API. Resultado: 50 linhas, zero magic, transparente para debugar. Copie, cole, ajuste o token, roda.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">A classe abaixo é a <strong class="text-blue-400">implementaçêo canônica</strong> do contrato <code>Channel</code> do módulo 2.2. Sem dependência de biblioteca python-telegram-bot — só <code>httpx.AsyncClient</code> direto na Bot API. Resultado: 50 linhas, zero magic, transparente para debugar. Copie, cole, ajuste o token, roda.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
 <h4 class="font-semibold text-blue-400 mb-2 text-sm">channels/telegram.py</h4>
@@ -248,10 +248,10 @@ def _chunks(s: str, n: int):
 <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🧠</span> Decisões que parecem pequenas mas pesam</h3>
 <ul class="space-y-2 text-neutral-300 text-sm">
 <li><strong class="text-blue-400">timeout=35s no client</strong> — 5s a mais que <code>timeout=30</code> do polling. Evita race entre Telegram fechando e cliente abortando.</li>
-<li><strong class="text-blue-400">_offset é instance attr</strong> — não persiste em disco. Se o processo reiniciar, redelivery últimos updates. Aceitável porque handlers são idempotentes (T2.2).</li>
+<li><strong class="text-blue-400">_offset é instance attr</strong> — nêo persiste em disco. Se o processo reiniciar, redelivery últimos updates. Aceitável porque handlers sêo idempotentes (T2.2).</li>
 <li><strong class="text-blue-400">chunking em 4000 chars</strong> — limite de sendMessage é 4096. Folga de 96 evita encoding bugs com emoji.</li>
-<li><strong class="text-blue-400">on_message é await direto</strong> — não <code>create_task</code>. Backpressure natural: se LLM trava, polling pausa, não acumula em memória.</li>
-<li><strong class="text-blue-400">backoff fixo 3s</strong> — exponencial é overkill aqui. Erros de polling são quase sempre rede transitória.</li>
+<li><strong class="text-blue-400">on_message é await direto</strong> — nêo <code>create_task</code>. Backpressure natural: se LLM trava, polling pausa, nêo acumula em memória.</li>
+<li><strong class="text-blue-400">backoff fixo 3s</strong> — exponencial é overkill aqui. Erros de polling sêo quase sempre rede transitória.</li>
 </ul>
 </div>
 
@@ -271,20 +271,20 @@ asyncio.run(ch.start(echo))</code></pre>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Dependência</strong><p class="text-xs text-neutral-400 mt-1">Só httpx. Nada de wrapper grosso.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Trocável</strong><p class="text-xs text-neutral-400 mt-1">Implementa Channel. Agent não sabe que é Telegram.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Trocável</strong><p class="text-xs text-neutral-400 mt-1">Implementa Channel. Agent nêo sabe que é Telegram.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Observável</strong><p class="text-xs text-neutral-400 mt-1">3 log lines (start, denied, poll_error) cobrem 95% do debug.</p></div>
 </div>
 </section>
 
 <!-- TOPICO 4 — Markdown -->
 <section id="topico-4" class="mb-16">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📝 MarkdownV2 — formatação sem quebrar bot</h2></div>
+<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📝 MarkdownV2 — formataçêo sem quebrar bot</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">LLM gosta de markdown. Telegram aceita markdown. Parece simples — não é. <strong class="text-blue-400">MarkdownV2</strong> exige escape de <em>18 caracteres reservados</em> (<code>_ * [ ] ( ) ~ ` &gt; # + - = | { } . !</code>), e qualquer um não escapado faz a API retornar <em>400 Bad Request</em> e a mensagem inteira não chega. Você descobre em produção, com cliente vendo "ops, bot offline".</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">LLM gosta de markdown. Telegram aceita markdown. Parece simples — nêo é. <strong class="text-blue-400">MarkdownV2</strong> exige escape de <em>18 caracteres reservados</em> (<code>_ * [ ] ( ) ~ ` &gt; # + - = | { } . !</code>), e qualquer um nêo escapado faz a API retornar <em>400 Bad Request</em> e a mensagem inteira nêo chega. Você descobre em produçêo, com cliente vendo "ops, bot offline".</p>
 
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> O bug clássico</h3>
-<p class="text-neutral-300 text-sm mb-3">LLM responde "Custou R$ 1.299,90 — bem mais barato!". O ponto antes do 90 e o travessão quebram MarkdownV2. Telegram rejeita silenciosamente (do ponto de vista do user) e seu bot parece offline.</p>
+<p class="text-neutral-300 text-sm mb-3">LLM responde "Custou R$ 1.299,90 — bem mais barato!". O ponto antes do 90 e o travessêo quebram MarkdownV2. Telegram rejeita silenciosamente (do ponto de vista do user) e seu bot parece offline.</p>
 <pre class="code-box text-xs text-neutral-300">400 Bad Request: can't parse entities:
 Character '.' is reserved and must be escaped with the preceding '\'</pre>
 </div>
@@ -343,12 +343,12 @@ async def send_safe(ch, user_id, text):
 
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Alternativa: parse_mode=HTML</h3>
-<p class="text-neutral-300 text-sm mb-2">Telegram também aceita HTML (subset: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;a&gt;</code>). Só precisa escapar <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>. Mais simples — mas LLM cospe markdown por default, então você gasta tokens convertendo. Para a maioria, MarkdownV2 + escaper compensa.</p>
+<p class="text-neutral-300 text-sm mb-2">Telegram também aceita HTML (subset: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;a&gt;</code>). Só precisa escapar <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>. Mais simples — mas LLM cospe markdown por default, entêo você gasta tokens convertendo. Para a maioria, MarkdownV2 + escaper compensa.</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">18 caracteres</strong><p class="text-xs text-neutral-400 mt-1">Reservados. Decore: <code>.!-=()</code> são os esquecidos.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Code blocks</strong><p class="text-xs text-neutral-400 mt-1">Preservar intacto. Reservados lá dentro não contam.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">18 caracteres</strong><p class="text-xs text-neutral-400 mt-1">Reservados. Decore: <code>.!-=()</code> sêo os esquecidos.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Code blocks</strong><p class="text-xs text-neutral-400 mt-1">Preservar intacto. Reservados lá dentro nêo contam.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Fallback é lei</strong><p class="text-xs text-neutral-400 mt-1">Plain text sempre passa. Use como safety net.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Test fixture</strong><p class="text-xs text-neutral-400 mt-1">Tenha string com todos 18 chars no test suite.</p></div>
 </div>
@@ -358,11 +358,11 @@ async def send_safe(ch, user_id, text):
 <section id="topico-5" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">🔒 Whitelist — antes que descubram seu bot</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Bots Telegram são <strong class="text-blue-400">públicos por design</strong>. Qualquer pessoa que descubra o handle (<code>@intelecto_nm_bot</code>) consegue mandar mensagem. Scrapers varrem o Telegram 24/7 procurando bots novos pra catalogar — e LLMs caros expostos viram alvo. <strong class="text-blue-400">Sem whitelist, sua primeira surpresa é uma fatura de US$ 380 num bot que era pra ser pessoal.</strong></p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Bots Telegram sêo <strong class="text-blue-400">públicos por design</strong>. Qualquer pessoa que descubra o handle (<code>@intelecto_nm_bot</code>) consegue mandar mensagem. Scrapers varrem o Telegram 24/7 procurando bots novos pra catalogar — e LLMs caros expostos viram alvo. <strong class="text-blue-400">Sem whitelist, sua primeira surpresa é uma fatura de US$ 380 num bot que era pra ser pessoal.</strong></p>
 
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> Caso real — anonimizado</h3>
-<p class="text-neutral-300 text-sm">Bot pessoal criado num sábado, GPT-4 atrás. Dev esqueceu whitelist. Quinta-feira: 12.000 mensagens de 47 chat_ids desconhecidos, fatura de OpenRouter US$ 380. Reclamação: <em>"mas eu nunca compartilhei o handle"</em>. Não precisa. Telegram tem indexação pública via @userinfobot e dezenas de scrapers que listam bots novos diariamente.</p>
+<p class="text-neutral-300 text-sm">Bot pessoal criado num sábado, GPT-4 atrás. Dev esqueceu whitelist. Quinta-feira: 12.000 mensagens de 47 chat_ids desconhecidos, fatura de OpenRouter US$ 380. Reclamaçêo: <em>"mas eu nunca compartilhei o handle"</em>. Nêo precisa. Telegram tem indexaçêo pública via @userinfobot e dezenas de scrapers que listam bots novos diariamente.</p>
 </div>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -421,10 +421,10 @@ async def gate(msg: IncomingMessage, allowed: set[int], admin: int) -&gt; bool:
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Set, não list</strong><p class="text-xs text-neutral-400 mt-1">Lookup O(1). Em bot público com 10k users, faz diferença.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Set, nêo list</strong><p class="text-xs text-neutral-400 mt-1">Lookup O(1). Em bot público com 10k users, faz diferença.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Inteiro estrito</strong><p class="text-xs text-neutral-400 mt-1"><code>chat_id</code> é int. Comparar string ↔ int = bug silencioso.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Audit obrigatório</strong><p class="text-xs text-neutral-400 mt-1">LGPD pede. Mostre quem tentou e quando.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Mensagem amigável</strong><p class="text-xs text-neutral-400 mt-1">Não trate como ataque. 80% é curioso bem-intencionado.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Mensagem amigável</strong><p class="text-xs text-neutral-400 mt-1">Nêo trate como ataque. 80% é curioso bem-intencionado.</p></div>
 </div>
 </section>
 
@@ -432,10 +432,10 @@ async def gate(msg: IncomingMessage, allowed: set[int], admin: int) -&gt; bool:
 <section id="topico-6" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🎤 Voz e áudio — Whisper-on-the-edge</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Voz é o feature que mais aumenta uso em bot mobile. Pessoas <strong class="text-blue-400">falam 3x mais do que digitam</strong>, e Telegram tem botão de voice nativo a 1 toque. O fluxo: usuário aperta o microfone, Telegram manda update com <code>voice.file_id</code>, você baixa o OGG, transcreve com Whisper, processa o texto como mensagem normal. <strong class="text-blue-400">Whisper rodando local</strong> (faster-whisper, modelo <code>small</code> ou <code>medium</code>) é grátis, &lt;500ms por áudio de 30s num laptop M1, e mantém áudio sensível fora de API terceira.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Voz é o feature que mais aumenta uso em bot mobile. Pessoas <strong class="text-blue-400">falam 3x mais do que digitam</strong>, e Telegram tem botêo de voice nativo a 1 toque. O fluxo: usuário aperta o microfone, Telegram manda update com <code>voice.file_id</code>, você baixa o OGG, transcreve com Whisper, processa o texto como mensagem normal. <strong class="text-blue-400">Whisper rodando local</strong> (faster-whisper, modelo <code>small</code> ou <code>medium</code>) é grátis, &lt;500ms por áudio de 30s num laptop M1, e mantém áudio sensível fora de API terceira.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h4 class="font-semibold text-blue-400 mb-2 text-sm">Download + transcrição:</h4>
+<h4 class="font-semibold text-blue-400 mb-2 text-sm">Download + transcriçêo:</h4>
 <pre class="code-box text-neutral-300 overflow-x-auto"><code>from faster_whisper import WhisperModel
 import httpx, tempfile, os, asyncio
 from dataclasses import replace
@@ -460,7 +460,7 @@ def transcribe(path: str, language: str = "pt") -&gt; str:
     segments, _ = _model.transcribe(path, language=language, beam_size=1)
     return " ".join(s.text.strip() for s in segments).strip()
 
-# Integração no handler:
+# Integraçêo no handler:
 async def on_message(msg: IncomingMessage):
     voice = msg.metadata.get("voice")
     if voice:
@@ -478,8 +478,8 @@ async def on_message(msg: IncomingMessage):
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
 <h4 class="font-bold text-blue-400 mb-3">📊 Local vs API — quando escolher cada</h4>
 <ul class="space-y-2 text-sm text-neutral-300">
-<li><strong class="text-blue-400">faster-whisper local</strong>: dev, dados sensíveis, &lt;100 áudios/dia. Custo zero, latência ~1x duração.</li>
-<li><strong class="text-blue-400">OpenAI Whisper API</strong>: produção alta-escala, sem GPU local. US$ 0.006/min, latência fixa &lt;3s.</li>
+<li><strong class="text-blue-400">faster-whisper local</strong>: dev, dados sensíveis, &lt;100 áudios/dia. Custo zero, latência ~1x duraçêo.</li>
+<li><strong class="text-blue-400">OpenAI Whisper API</strong>: produçêo alta-escala, sem GPU local. US$ 0.006/min, latência fixa &lt;3s.</li>
 <li><strong class="text-blue-400">Groq Whisper</strong>: caso especial — 100x real-time, US$ 0.02/h. Use quando latência importa mais que custo.</li>
 </ul>
 </div>
@@ -493,7 +493,7 @@ except Exception:
 if not text.strip():
     await ch.send(OutgoingMessage(
         user_id=msg.user_id,
-        text="Não entendi o áudio. Pode digitar?"))
+        text="Nêo entendi o áudio. Pode digitar?"))
     return</pre>
 </div>
 </div>
@@ -501,23 +501,23 @@ if not text.strip():
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Armadilhas que custam horas</h3>
 <ul class="space-y-2 text-neutral-300 text-sm">
-<li>• <strong>Voice ≠ audio_file</strong>: Telegram tem 2 tipos. <code>voice</code> é botão de microfone (OGG). <code>audio</code> é arquivo MP3/M4A anexado. Trate ambos ou explicite.</li>
+<li>• <strong>Voice ≠ audio_file</strong>: Telegram tem 2 tipos. <code>voice</code> é botêo de microfone (OGG). <code>audio</code> é arquivo MP3/M4A anexado. Trate ambos ou explicite.</li>
 <li>• <strong>Modelo bloqueante</strong>: <code>WhisperModel.transcribe</code> é CPU-bound síncrono. Sem <code>asyncio.to_thread</code>, trava o event loop e bot fica unresponsive.</li>
 <li>• <strong>Carregar modelo no handler</strong>: faz lazy load custar 5-10s por áudio. <em>Sempre</em> carregue no startup.</li>
 <li>• <strong>language=None</strong>: deixa Whisper detectar — adiciona ~300ms. Se você sabe que é pt-BR, force.</li>
-<li>• <strong>Limite de 20MB</strong>: voice messages do Telegram passam de 20MB se duração &gt; ~12min. <code>getFile</code> falha sem mensagem clara — valide <code>voice.duration</code> antes.</li>
+<li>• <strong>Limite de 20MB</strong>: voice messages do Telegram passam de 20MB se duraçêo &gt; ~12min. <code>getFile</code> falha sem mensagem clara — valide <code>voice.duration</code> antes.</li>
 </ul>
 </div>
 
 <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Bonus: confirmação visual</h3>
-<p class="text-neutral-300 text-sm">Antes de processar voice longo, mande <code>sendChatAction(typing)</code> para mostrar que o bot está "digitando". Telegram derruba esse status em 5s, então re-envie a cada 4s enquanto Whisper roda. UX vira premium — user sabe que mensagem chegou.</p>
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Bonus: confirmaçêo visual</h3>
+<p class="text-neutral-300 text-sm">Antes de processar voice longo, mande <code>sendChatAction(typing)</code> para mostrar que o bot está "digitando". Telegram derruba esse status em 5s, entêo re-envie a cada 4s enquanto Whisper roda. UX vira premium — user sabe que mensagem chegou.</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Modelo small</strong><p class="text-xs text-neutral-400 mt-1">Sweet spot pt-BR. 244MB, qualidade boa.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">int8 quantization</strong><p class="text-xs text-neutral-400 mt-1">3x menos RAM, perda imperceptível.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">beam_size=1</strong><p class="text-xs text-neutral-400 mt-1">Greedy. Áudio conversacional não precisa de beam search.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">beam_size=1</strong><p class="text-xs text-neutral-400 mt-1">Greedy. Áudio conversacional nêo precisa de beam search.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">tempfile + unlink</strong><p class="text-xs text-neutral-400 mt-1">Disco enche rápido. Sempre limpe.</p></div>
 </div>
 </section>
@@ -527,12 +527,12 @@ if not text.strip():
 <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
 <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📝</span> Resumo do módulo</h2>
 <div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Token em 60s via @BotFather</strong><span class="text-neutral-400"> — único canal sem aprovação. Valide com <code>getMe</code>, polish com /setdescription e /setcommands.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Token em 60s via @BotFather</strong><span class="text-neutral-400"> — único canal sem aprovaçêo. Valide com <code>getMe</code>, polish com /setdescription e /setcommands.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Long-polling é o default certo</strong><span class="text-neutral-400"> — roda sem IP público, sem TLS, sem firewall ticket. Webhook fica pra escala alta ou serverless.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">TelegramChannel em ~50 linhas</strong><span class="text-neutral-400"> — só httpx, zero wrapper. Implementa o contrato Channel intacto, hot-swap com qualquer outro canal.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">MarkdownV2 exige escape e fallback</strong><span class="text-neutral-400"> — 18 chars reservados, blocos de código preservados, retry em plain text se 400.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Whitelist é dia zero, não roadmap</strong><span class="text-neutral-400"> — scrapers acham seu bot em dias. ALLOWED_USER_IDS + audit log + alert ao admin com cooldown.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Voz triplica adoção mobile</strong><span class="text-neutral-400"> — faster-whisper local, modelo small + int8, asyncio.to_thread pra não travar loop, fallback pra API.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Whitelist é dia zero, nêo roadmap</strong><span class="text-neutral-400"> — scrapers acham seu bot em dias. ALLOWED_USER_IDS + audit log + alert ao admin com cooldown.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Voz triplica adoçêo mobile</strong><span class="text-neutral-400"> — faster-whisper local, modelo small + int8, asyncio.to_thread pra nêo travar loop, fallback pra API.</span></div></div>
 </div>
 
 <div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3><p class="text-neutral-300">2.4 — Memória que dura: SQLite FTS5, categorias, embeddings opcionais e o comando <code>/esqueça</code></p></div>

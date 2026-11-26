@@ -65,7 +65,7 @@ html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
 
 <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📌</span> A regra do plist</h3>
-<p class="text-neutral-300">Convenção: <code>com.&lt;empresa&gt;.&lt;servico&gt;.plist</code>. <code>RunAtLoad=true</code> + <code>KeepAlive=true</code> é o combo "sempre vivo". Logs em <code>~/Library/Logs/</code> pra Console.app indexar.</p>
+<p class="text-neutral-300">Convençêo: <code>com.&lt;empresa&gt;.&lt;servico&gt;.plist</code>. <code>RunAtLoad=true</code> + <code>KeepAlive=true</code> é o combo "sempre vivo". Logs em <code>~/Library/Logs/</code> pra Console.app indexar.</p>
 </div>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -131,7 +131,7 @@ $ tail -f ~/Library/Logs/agentos.err.log</code></pre>
 <h4 class="font-bold text-emerald-400 mb-3">✓ Fazer</h4>
 <ul class="space-y-2 text-sm text-neutral-300">
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>ThrottleInterval</code> ≥ 10s — evita loop de crash que consome CPU.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Path absoluto pro Python do venv — launchd não herda <code>PATH</code> do shell.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Path absoluto pro Python do venv — launchd nêo herda <code>PATH</code> do shell.</span></li>
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Logs separados <code>out</code> e <code>err</code>.</span></li>
 <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>WorkingDirectory</code> explícito — paths relativos quebram sem ele.</span></li>
 </ul>
@@ -159,7 +159,7 @@ $ tail -f ~/Library/Logs/agentos.err.log</code></pre>
 <section id="topico-2" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">🐧 systemd no Linux — unit user + enable</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">No Linux, <strong class="text-blue-400">systemd</strong> é o padrão. Você descreve o serviço num <code>.service</code> INI, coloca em <code>~/.config/systemd/user/</code> (modo user — sem sudo), habilita com <code>systemctl --user enable</code>. <code>journalctl</code> dá log estruturado de graça.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">No Linux, <strong class="text-blue-400">systemd</strong> é o padrêo. Você descreve o serviço num <code>.service</code> INI, coloca em <code>~/.config/systemd/user/</code> (modo user — sem sudo), habilita com <code>systemctl --user enable</code>. <code>journalctl</code> dá log estruturado de graça.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
 <pre class="code-box text-neutral-300 overflow-x-auto"><code># ~/.config/systemd/user/agentos.service
@@ -200,7 +200,7 @@ WantedBy=default.target</code></pre>
 $ systemctl --user daemon-reload
 $ systemctl --user enable --now agentos.service
 
-# Sobreviver ao logout (caso contrário cai com a sessão)
+# Sobreviver ao logout (caso contrário cai com a sessêo)
 $ sudo loginctl enable-linger marco
 
 # Status, logs, restart
@@ -237,7 +237,7 @@ $ systemctl --user restart agentos</code></pre>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Type=simple</strong><p class="text-xs text-neutral-400 mt-1">Default — processo não faz fork.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Type=simple</strong><p class="text-xs text-neutral-400 mt-1">Default — processo nêo faz fork.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">StartLimitBurst</strong><p class="text-xs text-neutral-400 mt-1">5 crashes em 120s = systemd desiste.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">linger</strong><p class="text-xs text-neutral-400 mt-1">Sem ele, serviço user morre no logout.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">ReadWritePaths</strong><p class="text-xs text-neutral-400 mt-1">Whitelist explícita de escrita.</p></div>
@@ -251,8 +251,8 @@ $ systemctl --user restart agentos</code></pre>
 <p class="text-neutral-300 mb-6 leading-relaxed">Tokens de API, chaves do bot, credenciais de banco — <strong class="text-blue-400">nada disso em <code>.env</code> versionado</strong>. Use <code>cryptography.fernet</code>: criptografia simétrica AES-128-CBC + HMAC-SHA256, chave única em arquivo fora do repo, descriptografia em memória só quando precisa.</p>
 
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> Alerta — secrets em git são compromisso vitalício</h3>
-<p class="text-neutral-300 text-sm">Um <code>git push</code> com chave Anthropic exposta = chave queimada. Mesmo se você forçar <code>--force-push</code>, o GitHub <em>escaneia</em>, notifica o provider e a chave é revogada automaticamente em horas. Pior: bots scrapeiam commits públicos em segundos. Trate qualquer leak como rotação obrigatória, não como susto.</p>
+<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> Alerta — secrets em git sêo compromisso vitalício</h3>
+<p class="text-neutral-300 text-sm">Um <code>git push</code> com chave Anthropic exposta = chave queimada. Mesmo se você forçar <code>--force-push</code>, o GitHub <em>escaneia</em>, notifica o provider e a chave é revogada automaticamente em horas. Pior: bots scrapeiam commits públicos em segundos. Trate qualquer leak como rotaçêo obrigatória, nêo como susto.</p>
 </div>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -272,7 +272,7 @@ class SecretBox:
 
     @classmethod
     def init(cls, key_path: Path, vault_path: Path) -&gt; "SecretBox":
-        """Gera chave nova se não existir. chmod 0600 obrigatório."""
+        """Gera chave nova se nêo existir. chmod 0600 obrigatório."""
         if not key_path.exists():
             key_path.parent.mkdir(parents=True, exist_ok=True)
             key_path.write_bytes(Fernet.generate_key())
@@ -308,7 +308,7 @@ class SecretBox:
     def get(self, name: str) -&gt; str:
         data = self._load()
         if name not in data:
-            raise KeyError(f"Secret '{name}' não está no vault")
+            raise KeyError(f"Secret '{name}' nêo está no vault")
         return data[name]
 
     def put(self, name: str, value: str) -&gt; None:
@@ -348,23 +348,23 @@ api_key = box.get("ANTHROPIC_API_KEY")</code></pre>
 </div>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
 <h4 class="font-bold text-red-400 mb-3">✗ World-readable é jogar fora</h4>
-<p class="text-sm text-neutral-300"><code>chmod 0644</code> deixa qualquer usuário do sistema ler. Em multi-tenant, <code>nobody</code> e <code>www-data</code> herdam acesso. É como deixar a senha do cofre num post-it no balcão.</p>
+<p class="text-sm text-neutral-300"><code>chmod 0644</code> deixa qualquer usuário do sistema ler. Em multi-tenant, <code>nobody</code> e <code>www-data</code> herdam acesso. É como deixar a senha do cofre num post-it no balcêo.</p>
 </div>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Backup da chave</strong><p class="text-xs text-neutral-400 mt-1">Off-site. Sem ela, vault vira lixo.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Rotação</strong><p class="text-xs text-neutral-400 mt-1">MultiFernet aceita chave nova + velha.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Escrita atômica</strong><p class="text-xs text-neutral-400 mt-1">tmp + rename — crash não corrompe.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Rotaçêo</strong><p class="text-xs text-neutral-400 mt-1">MultiFernet aceita chave nova + velha.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Escrita atômica</strong><p class="text-xs text-neutral-400 mt-1">tmp + rename — crash nêo corrompe.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Escala</strong><p class="text-xs text-neutral-400 mt-1">&gt;10 secrets ou multi-host? Vá pra Vault/SOPS.</p></div>
 </div>
 </section>
 
 <!-- TOPICO 4 — Logs estruturados -->
 <section id="topico-4" class="mb-16">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📜 Logs estruturados — JSON lines + rotação</h2></div>
+<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📜 Logs estruturados — JSON lines + rotaçêo</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Log de string concatenada (<code>"user 42 sent: hello"</code>) é hieróglifo pra máquina. <strong class="text-blue-400">JSON por linha</strong> com <code>structlog</code> + <code>TimedRotatingFileHandler</code> = busca, filtro, agregação em Grafana/Loki sem regex. Custa 5 linhas a mais no setup, paga em todo bug de produção.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Log de string concatenada (<code>"user 42 sent: hello"</code>) é hieróglifo pra máquina. <strong class="text-blue-400">JSON por linha</strong> com <code>structlog</code> + <code>TimedRotatingFileHandler</code> = busca, filtro, agregaçêo em Grafana/Loki sem regex. Custa 5 linhas a mais no setup, paga em todo bug de produçêo.</p>
 
 <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica — JSON line é o formato pra Grafana/Loki ler</h3>
@@ -445,9 +445,9 @@ async def handle_message(msg):
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">JSONL</strong><p class="text-xs text-neutral-400 mt-1">1 evento por linha. <code>jq</code> ama.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Rotação diária</strong><p class="text-xs text-neutral-400 mt-1">Disk não estoura, retenção previsível.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">Rotaçêo diária</strong><p class="text-xs text-neutral-400 mt-1">Disk nêo estoura, retençêo previsível.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">contextvars</strong><p class="text-xs text-neutral-400 mt-1">request_id viaja sem passar parâmetro.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">PII</strong><p class="text-xs text-neutral-400 mt-1">Trunca payload — log não é warehouse.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">PII</strong><p class="text-xs text-neutral-400 mt-1">Trunca payload — log nêo é warehouse.</p></div>
 </div>
 </section>
 
@@ -455,7 +455,7 @@ async def handle_message(msg):
 <section id="topico-5" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">⏰ Cron — dream cycle de 3h com lock</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Agente bom <strong class="text-blue-400">dorme</strong>: a cada 3h, roda um "dream cycle" que consolida memória, gera resumos, sincroniza com fontes externas. Cron é a forma mais barata de agendar. Mas cron <em>não sabe</em> que a execução anterior ainda está rodando — sem lock, dois processos pisam um no outro.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Agente bom <strong class="text-blue-400">dorme</strong>: a cada 3h, roda um "dream cycle" que consolida memória, gera resumos, sincroniza com fontes externas. Cron é a forma mais barata de agendar. Mas cron <em>nêo sabe</em> que a execuçêo anterior ainda está rodando — sem lock, dois processos pisam um no outro.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
 <pre class="code-box text-neutral-300 overflow-x-auto"><code># crontab -e  (user crontab)
@@ -479,14 +479,14 @@ LOCK_PATH = Path.home() / ".agentos" / "dream.lock"
 
 @contextmanager
 def exclusive_lock(path: Path):
-    """flock não-bloqueante. Se outro processo segura, levantamos."""
+    """flock nêo-bloqueante. Se outro processo segura, levantamos."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fp = path.open("w")
     try:
         fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         fp.close()
-        raise RuntimeError(f"dream já em execução (lock: {path})")
+        raise RuntimeError(f"dream já em execuçêo (lock: {path})")
     try:
         fp.write(str(os.getpid()))
         fp.flush()
@@ -509,25 +509,25 @@ def main():
             asyncio.run(dream_cycle())
     except RuntimeError as e:
         log.warning("dream_skipped", reason=str(e))
-        sys.exit(0)   # exit 0 — cron não considera erro
+        sys.exit(0)   # exit 0 — cron nêo considera erro
 
 if __name__ == "__main__":
     main()</code></pre>
 </div>
 
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🧠</span> Por que <code>fcntl.flock</code> e não arquivo "lockfile" manual</h3>
+<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🧠</span> Por que <code>fcntl.flock</code> e nêo arquivo "lockfile" manual</h3>
 <ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong class="text-blue-400">Kernel libera no crash:</strong> mesmo se o processo morrer com <code>kill -9</code>, o lock cai junto. Lockfile manual ficaria órfão.</li>
+<li><strong class="text-blue-400">Kernel libera no crash:</strong> mesmo se o processo morrer com <code>kill -9</code>, o lock cai junto. Lockfile manual ficaria órfêo.</li>
 <li><strong class="text-blue-400">Atômico:</strong> dois processos chamando <code>flock</code> ao mesmo tempo — só um ganha. Sem race.</li>
-<li><strong class="text-blue-400">LOCK_NB:</strong> não-bloqueante. Se preso, falha rápido em vez de empilhar processos esperando.</li>
+<li><strong class="text-blue-400">LOCK_NB:</strong> nêo-bloqueante. Se preso, falha rápido em vez de empilhar processos esperando.</li>
 <li><strong class="text-blue-400">Cross-platform-ish:</strong> macOS e Linux compartilham; no Windows use <code>msvcrt.locking</code>.</li>
 </ul>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-3">✓ Padrão dream cycle</h4>
+<h4 class="font-bold text-emerald-400 mb-3">✓ Padrêo dream cycle</h4>
 <ul class="space-y-1 text-sm text-neutral-300">
 <li>• A cada 3h consolida memória</li>
 <li>• Resume últimas 24h em 1 entrada</li>
@@ -541,7 +541,7 @@ if __name__ == "__main__":
 <li>• <code>* * * * *</code> sem lock — concorrência</li>
 <li>• Job dura mais que o intervalo</li>
 <li>• Exit code ≠ 0 em "skip" → cron alerta</li>
-<li>• Sem log → "não rodou" vs "rodou e deu silêncio"</li>
+<li>• Sem log → "nêo rodou" vs "rodou e deu silêncio"</li>
 </ul>
 </div>
 </div>
@@ -558,7 +558,7 @@ if __name__ == "__main__":
 <section id="topico-6" class="mb-16">
 <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🚦 Healthcheck e kill switch — /status + /killall</h2></div>
 
-<p class="text-neutral-300 mb-6 leading-relaxed">Duas peças que o módulo 1.1 chamou de "termômetro de maturidade". <strong class="text-blue-400">/status</strong> responde "tô vivo, eis meu estado". <strong class="text-blue-400">/killall</strong> é o botão vermelho — uma flag no banco que o loop principal lê a cada turno e respeita. Sem isso, "desligar tudo" vira <code>kill -9</code> torcendo.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">Duas peças que o módulo 1.1 chamou de "termômetro de maturidade". <strong class="text-blue-400">/status</strong> responde "tô vivo, eis meu estado". <strong class="text-blue-400">/killall</strong> é o botêo vermelho — uma flag no banco que o loop principal lê a cada turno e respeita. Sem isso, "desligar tudo" vira <code>kill -9</code> torcendo.</p>
 
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
 <pre class="code-box text-neutral-300 overflow-x-auto"><code>-- schema.sql — flag central
@@ -618,7 +618,7 @@ async def handle(self, msg):
     if not is_enabled():
         await self.channel.send(OutgoingMessage(
             user_id=msg.user_id,
-            text="🛑 Sistema em manutenção. Volto em breve."
+            text="🛑 Sistema em manutençêo. Volto em breve."
         ))
         return
     # ... resto do turno
@@ -641,7 +641,7 @@ class StatusTool(Tool):
 
 class KillallTool(Tool):
     name = "killall"
-    description = "EMERGÊNCIA: para todos os turnos novos. Não mata em-andamento."
+    description = "EMERGÊNCIA: para todos os turnos novos. Nêo mata em-andamento."
     parameters = {
         "type": "object",
         "properties": {"reason": {"type": "string"}},
@@ -664,10 +664,10 @@ class KillallTool(Tool):
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Conceitos-chave do kill switch</h3>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-neutral-300 text-sm">
-<div><strong class="text-blue-400">Pull, não push:</strong> agente lê a flag, sistema externo não precisa "alcançar" cada processo.</div>
-<div><strong class="text-blue-400">Não mata em-andamento:</strong> turnos atuais terminam (transação não fica órfã). Novos param.</div>
+<div><strong class="text-blue-400">Pull, nêo push:</strong> agente lê a flag, sistema externo nêo precisa "alcançar" cada processo.</div>
+<div><strong class="text-blue-400">Nêo mata em-andamento:</strong> turnos atuais terminam (transaçêo nêo fica órfê). Novos param.</div>
 <div><strong class="text-blue-400">Auditável:</strong> set_by + reason + set_at = quem desligou e por quê.</div>
-<div><strong class="text-blue-400">Idempotente:</strong> chamar 2x não causa estrago. Resume requer ação explícita.</div>
+<div><strong class="text-blue-400">Idempotente:</strong> chamar 2x nêo causa estrago. Resume requer açêo explícita.</div>
 </div>
 </div>
 
@@ -675,7 +675,7 @@ class KillallTool(Tool):
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">/status</strong><p class="text-xs text-neutral-400 mt-1">Diagnóstico em JSON. Admin lê do chat.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">/killall</strong><p class="text-xs text-neutral-400 mt-1">Flag no banco. Loop respeita.</p></div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">/health</strong><p class="text-xs text-neutral-400 mt-1">Endpoint HTTP. Monitor externo.</p></div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">requires_approval</strong><p class="text-xs text-neutral-400 mt-1">Killall pede confirmação humana.</p></div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-blue-400">requires_approval</strong><p class="text-xs text-neutral-400 mt-1">Killall pede confirmaçêo humana.</p></div>
 </div>
 </section>
 
@@ -685,11 +685,11 @@ class KillallTool(Tool):
 <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🏁</span> Trilha 2 concluída — resumo do módulo</h2>
 <div class="space-y-4 mb-8">
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">launchd e systemd resolvem 95% do "rodar 24/7"</strong><span class="text-neutral-400"> — plist no macOS, .service no Linux, ambos com auto-restart e log nativo.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Secrets nunca em git</strong><span class="text-neutral-400"> — Fernet + chave 0600 + escrita atômica. SecretBox recusa abrir com permissão errada.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Log = JSONL com structlog</strong><span class="text-neutral-400"> — rotação diária, contextvars carregam request_id, Grafana/Loki consome direto.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Cron de dream cycle com fcntl.flock</strong><span class="text-neutral-400"> — kernel libera no crash, LOCK_NB falha rápido, sem processos órfãos.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Secrets nunca em git</strong><span class="text-neutral-400"> — Fernet + chave 0600 + escrita atômica. SecretBox recusa abrir com permissêo errada.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Log = JSONL com structlog</strong><span class="text-neutral-400"> — rotaçêo diária, contextvars carregam request_id, Grafana/Loki consome direto.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Cron de dream cycle com fcntl.flock</strong><span class="text-neutral-400"> — kernel libera no crash, LOCK_NB falha rápido, sem processos órfêos.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">/status + /killall + /health</strong><span class="text-neutral-400"> — flag em system_flags, agente lê, kill switch auditável e idempotente.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Trilha 2 concluída</strong><span class="text-neutral-400">: estrutura, contratos, canais, memória, ferramentas e operação. Você tem um agente Builder-grade aguentando produção.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Trilha 2 concluída</strong><span class="text-neutral-400">: estrutura, contratos, canais, memória, ferramentas e operaçêo. Você tem um agente Builder-grade aguentando produçêo.</span></div></div>
 </div>
 
 <div class="bg-dark-800/50 rounded-lg p-4 mb-8">

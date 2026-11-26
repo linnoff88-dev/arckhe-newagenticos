@@ -125,7 +125,7 @@
       <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.4</span>
       <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚪 Install gate: setup como state machine</h1>
       <p class="text-lg text-neutral-400 max-w-3xl">
-        O instalador não é um script que roda do zero ao fim — é uma máquina de estados que sabe onde parou,
+        O instalador nêo é um script que roda do zero ao fim — é uma máquina de estados que sabe onde parou,
         o que falta, e o que é opcional. Esse é o gate que evita o abismo do "instalei e agora?".
       </p>
       <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
@@ -160,14 +160,14 @@
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Instalador comum trata o setup como <em>script linear</em>: roda do início ao fim, e se quebrar no meio
-        o user fica órfão. O <strong class="text-amber-400">install gate</strong> trata como
-        <strong class="text-amber-400">state machine</strong>: cada execução pergunta "em que estado eu estou?",
+        o user fica órfêo. O <strong class="text-amber-400">install gate</strong> trata como
+        <strong class="text-amber-400">state machine</strong>: cada execuçêo pergunta "em que estado eu estou?",
         decide o próximo passo, executa, salva o novo estado. Re-rodar é seguro. Parar no meio é seguro.
-        Voltar amanhã e continuar é a operação padrão.
+        Voltar amanhê e continuar é a operaçêo padrêo.
       </p>
 
       <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">🔀</span> O ciclo de cada execução</h3>
+        <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">🔀</span> O ciclo de cada execuçêo</h3>
         <pre class="text-sm text-neutral-300 leading-relaxed overflow-x-auto">
   ┌──────────────────────────────────────────────────────────────┐
   │                    install.sh inicia                         │
@@ -176,7 +176,7 @@
                               ▼
               ┌─────────────────────────────┐
               │  Lê _install-state.json     │
-              │  (cria se não existir)      │
+              │  (cria se nêo existir)      │
               └─────────────────────────────┘
                               │
                               ▼
@@ -213,7 +213,7 @@
       </div>
 
       <p class="text-neutral-300 leading-relaxed">
-        A virada conceitual: <strong class="text-amber-400">o instalador não é dono do tempo do user</strong>.
+        A virada conceitual: <strong class="text-amber-400">o instalador nêo é dono do tempo do user</strong>.
         Ele oferece passos, registra o que foi feito, sai limpo. O user volta quando quiser e o gate sabe
         exatamente onde retomar.
       </p>
@@ -276,9 +276,9 @@
           <h4 class="font-semibold text-amber-400 mb-3">📥 Campos obrigatórios</h4>
           <ul class="space-y-2 text-sm text-neutral-300">
             <li><strong>version</strong> — semver do OS instalado.</li>
-            <li><strong>schema</strong> — versão do próprio schema.</li>
+            <li><strong>schema</strong> — versêo do próprio schema.</li>
             <li><strong>phase</strong> — estado atual da máquina.</li>
-            <li><strong>fresh</strong> — true só na 1ª execução.</li>
+            <li><strong>fresh</strong> — true só na 1ª execuçêo.</li>
             <li><strong>completed_steps[]</strong> — auditoria.</li>
             <li><strong>pending_steps[]</strong> — roadmap restante.</li>
           </ul>
@@ -320,9 +320,9 @@
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Tip — o template é um contrato versionado</h3>
         <p class="text-neutral-300">
           Mantenha o <code class="text-primary">_install-state.template.json</code> versionado em git.
-          Toda mudança é PR. Quando o user faz upgrade da versão do OS, o instalador compara
+          Toda mudança é PR. Quando o user faz upgrade da versêo do OS, o instalador compara
           <em>o state dele</em> com o template novo e <strong>infere automaticamente os passos
-          faltantes</strong>. Migração vira diff de JSON, não cirurgia.
+          faltantes</strong>. Migraçêo vira diff de JSON, nêo cirurgia.
         </p>
       </div>
     </section>
@@ -339,14 +339,14 @@
         (<strong class="text-amber-400">bloqueantes</strong>). Outros melhoram a experiência mas o sistema
         roda sem (<strong class="text-amber-400">opcionais</strong>). O install gate distingue os dois
         explicitamente — porque misturar gera o pior dos dois mundos: ou o user é forçado a coisas que
-        não precisa, ou pula coisas que vão quebrar depois.
+        nêo precisa, ou pula coisas que vêo quebrar depois.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-amber-500/10 rounded-xl border border-amber-500/30 p-6">
-          <h4 class="font-bold text-amber-400 mb-4">🔒 Bloqueantes — não pula</h4>
+          <h4 class="font-bold text-amber-400 mb-4">🔒 Bloqueantes — nêo pula</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
-            <li><strong>brand-context</strong> — sem isso o agente não sabe quem ele representa. Pergunta nome, tom, público, do/dont's. Vira <code>context/brand.md</code>.</li>
+            <li><strong>brand-context</strong> — sem isso o agente nêo sabe quem ele representa. Pergunta nome, tom, público, do/dont's. Vira <code>context/brand.md</code>.</li>
             <li><strong>claude-md-bootstrap</strong> — gera o <code>CLAUDE.md</code> raiz. Sem isso, nenhum hook ou skill carrega contexto certo.</li>
             <li><strong>skills-install</strong> — instala o set mínimo da trilha escolhida. Sem skills, é só LLM solto.</li>
             <li><strong>hooks-install</strong> — registra SessionStart e PostToolUse. Sem isso, o greeting nunca aparece.</li>
@@ -355,7 +355,7 @@
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
           <h4 class="font-bold text-amber-400 mb-4">🎁 Opcionais — pode pular</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
-            <li><strong>welcome-quick-win</strong> — gera 1 demo concreta em <code>projects/welcome/</code>. Pular não quebra nada, mas perde a "primeira vitória".</li>
+            <li><strong>welcome-quick-win</strong> — gera 1 demo concreta em <code>projects/welcome/</code>. Pular nêo quebra nada, mas perde a "primeira vitória".</li>
             <li><strong>mcp-extras</strong> — instala MCPs adicionais (Gmail, Drive). Pode ser feito depois pelo catálogo.</li>
             <li><strong>analytics-opt-in</strong> — telemetria local. Default é off, pergunta uma vez.</li>
             <li><strong>seed-templates</strong> — copia templates de PRD/ADR. Útil mas trivial de adicionar depois.</li>
@@ -372,7 +372,7 @@
           opcional" e nunca volta.
         </p>
         <p class="text-neutral-300">
-          Com gate separando os dois, a taxa de conclusão dos passos bloqueantes sobe pra
+          Com gate separando os dois, a taxa de conclusêo dos passos bloqueantes sobe pra
           <strong class="text-blue-400">~85%</strong>, e os opcionais ficam disponíveis pro user pegar
           quando quiser, sem culpa.
         </p>
@@ -394,8 +394,8 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Logo após os passos bloqueantes, o gate oferece <strong class="text-amber-400">uma demonstração
-        concreta</strong> que prova o OS funciona pro <em>caso real</em> do user. Não é tutorial. Não é vídeo.
+        Logo após os passos bloqueantes, o gate oferece <strong class="text-amber-400">uma demonstraçêo
+        concreta</strong> que prova o OS funciona pro <em>caso real</em> do user. Nêo é tutorial. Nêo é vídeo.
         É um artefato gerado <em>com os dados que ele acabou de fornecer no brand-context</em>, em &lt;5min.
       </p>
 
@@ -434,9 +434,9 @@ projects/welcome/
       </div>
 
       <p class="text-neutral-300 leading-relaxed">
-        O quick-win não é marketing — é o <strong class="text-amber-400">teste de fumaça do próprio OS</strong>.
+        O quick-win nêo é marketing — é o <strong class="text-amber-400">teste de fumaça do próprio OS</strong>.
         Se ele falha, o user sabe imediatamente que algo está errado <em>antes</em> de tentar usar pra valer.
-        Se passa, o user já tem 1 caso concreto pra mostrar pro chefe/cliente na próxima reunião.
+        Se passa, o user já tem 1 caso concreto pra mostrar pro chefe/cliente na próxima reuniêo.
       </p>
     </section>
 
@@ -462,7 +462,7 @@ set -euo pipefail
 STATE_FILE="_install-state.json"
 TEMPLATE_FILE=".iamasters/_install-state.template.json"
 
-# 1. Inicializa state se não existir (fresh=true)
+# 1. Inicializa state se nêo existir (fresh=true)
 if [[ ! -f "$STATE_FILE" ]]; then
   cp "$TEMPLATE_FILE" "$STATE_FILE"
   jq '.fresh = true | .started_at = (now | todate)' \
@@ -508,13 +508,13 @@ esac
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> Alerta — re-run que apaga progresso = user nunca volta</h3>
         <p class="text-neutral-300 mb-3">
-          O pior bug do install gate é parecer idempotente e <em>não ser</em>. Casos clássicos:
+          O pior bug do install gate é parecer idempotente e <em>nêo ser</em>. Casos clássicos:
           sobrescrever <code>CLAUDE.md</code> que o user já editou, regenerar <code>brand.md</code> apagando
           customizações, "resetar" silenciosamente o state quando encontra um campo desconhecido.
         </p>
         <p class="text-sm text-neutral-400">
           <strong class="text-red-400">Regra:</strong> qualquer arquivo do user com mtime &gt; started_at
-          do install precisa pedir confirmação antes de tocar. Sempre. Sem exceção.
+          do install precisa pedir confirmaçêo antes de tocar. Sempre. Sem exceçêo.
         </p>
       </div>
 
@@ -563,10 +563,10 @@ esac
       </div>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 overflow-x-auto">
-        <h4 class="font-semibold text-amber-400 mb-3">Saída do greeting (primeira sessão)</h4>
+        <h4 class="font-semibold text-amber-400 mb-3">Saída do greeting (primeira sessêo)</h4>
         <pre class="text-sm text-neutral-300 leading-relaxed">
 ╭─────────────────────────────────────────────────────────────╮
-│  Bem-vindo ao iAmasters OS — instalação completa ✓          │
+│  Bem-vindo ao iAmasters OS — instalaçêo completa ✓          │
 ├─────────────────────────────────────────────────────────────┤
 │  Próximos 5 passos sugeridos:                               │
 │                                                             │
@@ -576,7 +576,7 @@ esac
 │    4. Criar seu 1º projeto: /new-project &lt;nome&gt;             │
 │    5. Quando travar, rodar /doctor                          │
 │                                                             │
-│  Este checklist não aparece de novo. Use /welcome para ver. │
+│  Este checklist nêo aparece de novo. Use /welcome para ver. │
 ╰─────────────────────────────────────────────────────────────╯
         </pre>
       </div>
@@ -585,7 +585,7 @@ esac
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Princípio — silêncio é respeito</h3>
         <p class="text-neutral-300">
           O greeting é caro: aparece uma vez, tem que valer. Depois disso, o OS volta a ser silencioso
-          por default. Confiança se constrói não pedindo atenção desnecessária. O <code>/welcome</code>
+          por default. Confiança se constrói nêo pedindo atençêo desnecessária. O <code>/welcome</code>
           fica disponível como comando explícito pra quem quiser revisitar.
         </p>
       </div>
@@ -596,17 +596,17 @@ esac
       <div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8">
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📝</span> Resumo do módulo</h2>
         <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-neutral-100">Setup é state machine, não script linear</strong><span class="text-neutral-400"> — cada execução lê fase, executa, salva, sai.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-neutral-100">Setup é state machine, nêo script linear</strong><span class="text-neutral-400"> — cada execuçêo lê fase, executa, salva, sai.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-neutral-100">_install-state.json é o contrato</strong><span class="text-neutral-400"> — phase, completed_steps, pending_steps, fresh, version.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-neutral-100">Bloqueantes vs opcionais separados</strong><span class="text-neutral-400"> — brand-context bloqueia, welcome-quick-win é opt-in.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-neutral-100">Welcome quick-win é teste de fumaça</strong><span class="text-neutral-400"> — 1 artefato real com dados do brand, em &lt;5min.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-neutral-100">Re-run idempotente é inegociável</strong><span class="text-neutral-400"> — 100x = 1x. Sobrescrever arquivo do user = sempre pedir confirmação.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-neutral-100">Re-run idempotente é inegociável</strong><span class="text-neutral-400"> — 100x = 1x. Sobrescrever arquivo do user = sempre pedir confirmaçêo.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-neutral-100">Greeting só na 1ª vez</strong><span class="text-neutral-400"> — SessionStart lê fresh=true, mostra próximos 5 passos, vira false.</span></div></div>
         </div>
 
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
           <h3 class="font-semibold text-amber-400 mb-2">Próximo módulo:</h3>
-          <p class="text-neutral-300">4.5 — Operação diária: rotinas, telemetria local e o ciclo de manutenção do OS</p>
+          <p class="text-neutral-300">4.5 — Operaçêo diária: rotinas, telemetria local e o ciclo de manutençêo do OS</p>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-4">

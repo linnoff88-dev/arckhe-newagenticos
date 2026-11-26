@@ -126,7 +126,7 @@
       <h1 class="text-3xl sm:text-4xl font-bold mb-4">🎼 Orquestrador multi-tenant</h1>
       <p class="text-lg text-neutral-400 max-w-3xl">
         Chief-of-staff que decompõe pedido, roteia para sub-agentes especialistas, isola
-        falhas, respeita tier do user e pede aprovação humana quando o risco passa do limite.
+        falhas, respeita tier do user e pede aprovaçêo humana quando o risco passa do limite.
       </p>
       <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
@@ -159,9 +159,9 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Agente solo em produção falha em tarefas longas: tenta tudo no mesmo contexto, perde
+        Agente solo em produçêo falha em tarefas longas: tenta tudo no mesmo contexto, perde
         o fio, alucina. O <strong class="text-purple-400">chief-of-staff</strong> é um agente fino
-        que <em>não executa</em> — decompõe o pedido, delega para especialistas, reconcilia o
+        que <em>nêo executa</em> — decompõe o pedido, delega para especialistas, reconcilia o
         retorno. Pesquisa da Anthropic mostra <strong class="text-purple-400">+90,2%</strong>
         de qualidade vs. agente único no mesmo benchmark.
       </p>
@@ -169,7 +169,7 @@
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> O dado que justifica</h3>
         <p class="text-neutral-300 mb-2"><strong class="text-blue-400">90,2%</strong> — melhoria média do chief-of-staff multi-agente vs. agente solo (mesma família de modelos, mesmo prompt-base).</p>
-        <p class="text-neutral-300 text-sm">Vale para research, planejamento longo, multi-step com tools. Não vale para chat curto — aí o solo ganha em latência.</p>
+        <p class="text-neutral-300 text-sm">Vale para research, planejamento longo, multi-step com tools. Nêo vale para chat curto — aí o solo ganha em latência.</p>
       </div>
 
       <h3 class="text-xl font-bold mb-4">Fluxo em ASCII</h3>
@@ -180,7 +180,7 @@
        ▼
   ┌──────────────────┐
   │   ChiefOfStaff   │  ── decompose() ──▶  [task1, task2, task3]
-  │  (não executa)   │
+  │  (nêo executa)   │
   └──────────────────┘
        │ delegate(task, subagent)
        ├──────────────┬──────────────┐
@@ -233,7 +233,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Decompose</strong><p class="text-sm text-neutral-400 mt-1">LLM quebra em <code>TaskList</code> via schema validado.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Delegate</strong><p class="text-sm text-neutral-400 mt-1">Cada task vai pro sub-agente certo. Try/except isola.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Reconcile</strong><p class="text-sm text-neutral-400 mt-1">Resultado vira input do prompt final. Falhas viram contexto, não exception.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Reconcile</strong><p class="text-sm text-neutral-400 mt-1">Resultado vira input do prompt final. Falhas viram contexto, nêo exception.</p></div>
       </div>
     </section>
 
@@ -245,9 +245,9 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Free user não pode chamar Opus em loop — quebra unit economics. Enterprise não tolera
-        Haiku numa decisão de M&A. O orquestrador <strong class="text-purple-400">decide modelo
-        + tools + limites pelo tier</strong>, não pelo prompt.
+        Free user nêo pode chamar Opus em loop — quebra unit economics. Enterprise nêo tolera
+        Haiku numa decisêo de M&A. O orquestrador <strong class="text-purple-400">decide modelo
+        + tools + limites pelo tier</strong>, nêo pelo prompt.
       </p>
 
       <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
@@ -312,7 +312,7 @@ def allowed_tools(tier: str) -> list[str]:
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Decisão no orquestrador</strong><p class="text-sm text-neutral-400 mt-1">Nunca pergunte tier dentro do sub-agente. Decide na entrada.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Decisêo no orquestrador</strong><p class="text-sm text-neutral-400 mt-1">Nunca pergunte tier dentro do sub-agente. Decide na entrada.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Upgrade dinâmico</strong><p class="text-sm text-neutral-400 mt-1">User pode pagar Opus por request específico — vira override no <code>Session</code>.</p></div>
       </div>
     </section>
@@ -327,7 +327,7 @@ def allowed_tools(tier: str) -> list[str]:
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Cada sub-agente é uma <strong class="text-purple-400">Tool</strong> pro chief, com
         contrato fechado: <code>input</code> tipado, <code>output</code> tipado, timeout,
-        rate-limit próprio. O chief não conhece o miolo do sub — só a interface.
+        rate-limit próprio. O chief nêo conhece o miolo do sub — só a interface.
       </p>
 
       <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
@@ -371,7 +371,7 @@ class ResearcherSubagent(Tool):
 
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Tip — isolamento de falha</h3>
-        <p class="text-neutral-300">Sub-agente que falha <strong>não derruba o chief</strong>. O try/except no <code>delegate()</code> transforma exception em <code>TaskFailed</code> e segue. O chief reconcilia com o que sobrou e diz na resposta: <em>"researcher falhou, segui com planner."</em> Usuário vê algo útil — não 500.</p>
+        <p class="text-neutral-300">Sub-agente que falha <strong>nêo derruba o chief</strong>. O try/except no <code>delegate()</code> transforma exception em <code>TaskFailed</code> e segue. O chief reconcilia com o que sobrou e diz na resposta: <em>"researcher falhou, segui com planner."</em> Usuário vê algo útil — nêo 500.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -385,8 +385,8 @@ class ResearcherSubagent(Tool):
         <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
           <h4 class="font-bold text-purple-400 mb-4">✓ Fazer</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Sub-agente recebe <em>só</em> as tools que precisa pra função dele.</span></li>
-            <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span><code>Researcher</code> só tem read (web, rag). Não escreve nada.</span></li>
+            <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Sub-agente recebe <em>só</em> as tools que precisa pra funçêo dele.</span></li>
+            <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span><code>Researcher</code> só tem read (web, rag). Nêo escreve nada.</span></li>
             <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span><code>Executor</code> é o único com write — e cada write loga <code>user_id + request_id</code>.</span></li>
             <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Schema Pydantic em input/output. Erros viram <code>ValidationError</code> determinístico.</span></li>
           </ul>
@@ -395,7 +395,7 @@ class ResearcherSubagent(Tool):
           <h4 class="font-bold text-red-400 mb-4">✗ Evitar</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sub-agente com toolkit completo "por garantia". Vira mini-chief, perde foco.</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>Researcher</code> que também pode <code>db_write</code> — caminho rápido pra deletar produção por alucinação.</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>Researcher</code> que também pode <code>db_write</code> — caminho rápido pra deletar produçêo por alucinaçêo.</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sub-agente que chama outros sub-agentes sem passar pelo chief. Vira grafo intratável.</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Output free-form. Sem schema o reconcile vira string parsing — frágil.</span></li>
           </ul>
@@ -411,10 +411,10 @@ class ResearcherSubagent(Tool):
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Sem isso, um user com loop infinito (intencional ou não) drena seu orçamento mensal em
+        Sem isso, um user com loop infinito (intencional ou nêo) drena seu orçamento mensal em
         horas. <strong class="text-purple-400">TokenBucket por user</strong> e
-        <strong class="text-purple-400">circuit breaker por sub-agente</strong> são
-        obrigatórios — não otimização.
+        <strong class="text-purple-400">circuit breaker por sub-agente</strong> sêo
+        obrigatórios — nêo otimizaçêo.
       </p>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
@@ -488,7 +488,7 @@ class CircuitBreaker:
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Bucket por user</strong><p class="text-sm text-neutral-400 mt-1">Vizinho barulhento não derruba os outros.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Bucket por user</strong><p class="text-sm text-neutral-400 mt-1">Vizinho barulhento nêo derruba os outros.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Breaker por sub</strong><p class="text-sm text-neutral-400 mt-1">5 falhas → abre 30s. Para de bater num serviço caído.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Hard cap diário</strong><p class="text-sm text-neutral-400 mt-1">Independente do bucket: USD/dia por user. Kill switch contábil.</p></div>
       </div>
@@ -498,7 +498,7 @@ class CircuitBreaker:
     <section id="topico-5" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">📨 A2A protocol — envelope padrão</h2>
+        <h2 class="text-2xl font-bold">📨 A2A protocol — envelope padrêo</h2>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
@@ -553,8 +553,8 @@ class CircuitBreaker:
           <li><strong class="text-purple-400">correlation_id</strong> — segue o pedido do user até as N chamadas de sub. Suporte usa isso pra reproduzir.</li>
           <li><strong class="text-purple-400">trace_id</strong> — span no OpenTelemetry. Latência por hop fica visível.</li>
           <li><strong class="text-purple-400">expires_at</strong> — sub-agente rejeita envelope velho. Evita replay.</li>
-          <li><strong class="text-purple-400">auth.token</strong> — JWT assinado pelo orquestrador. Sub valida assinatura — não confia só no IP.</li>
-          <li><strong class="text-purple-400">user_context</strong> — tier viaja no envelope. Sub não consulta DB.</li>
+          <li><strong class="text-purple-400">auth.token</strong> — JWT assinado pelo orquestrador. Sub valida assinatura — nêo confia só no IP.</li>
+          <li><strong class="text-purple-400">user_context</strong> — tier viaja no envelope. Sub nêo consulta DB.</li>
           <li><strong class="text-purple-400">limits</strong> — sub aborta se ultrapassar. Cap em duas camadas.</li>
         </ul>
       </div>
@@ -620,20 +620,20 @@ async def execute_with_approval(task, user, executor):
 
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Tip — quem aprova ≠ quem pede</h3>
-        <p class="text-neutral-300">Sempre. User que pediu não aprova a própria ação irreversível — vira self-service de cagada. O <code>approver_role</code> da task define quem pode dar ack: <em>manager</em>, <em>compliance</em>, <em>admin</em>. Aprovador vê o payload completo + diff do que vai acontecer.</p>
+        <p class="text-neutral-300">Sempre. User que pediu nêo aprova a própria açêo irreversível — vira self-service de cagada. O <code>approver_role</code> da task define quem pode dar ack: <em>manager</em>, <em>compliance</em>, <em>admin</em>. Aprovador vê o payload completo + diff do que vai acontecer.</p>
       </div>
 
       <h3 class="text-xl font-bold mb-4">Estados possíveis</h3>
       <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">pending</strong><p class="text-xs text-neutral-400 mt-1">Aguardando humano.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">approved</strong><p class="text-xs text-neutral-400 mt-1">Ack dado. Executor roda.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">denied</strong><p class="text-xs text-neutral-400 mt-1">Humano vetou. Audit guarda razão.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">denied</strong><p class="text-xs text-neutral-400 mt-1">Humano vetou. Audit guarda razêo.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">expired</strong><p class="text-xs text-neutral-400 mt-1">24h sem resposta. Falha segura.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">executed</strong><p class="text-xs text-neutral-400 mt-1">Rodou. Liga <code>result_id</code>.</p></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Idempotente</strong><p class="text-sm text-neutral-400 mt-1">Aprovação duplicada não roda 2x. Use <code>pending.id</code> como chave.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Idempotente</strong><p class="text-sm text-neutral-400 mt-1">Aprovaçêo duplicada nêo roda 2x. Use <code>pending.id</code> como chave.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><strong class="text-purple-400">Reabrir histórico</strong><p class="text-sm text-neutral-400 mt-1">Pending fica forever na DB. Suporte vê o que foi aprovado, por quem, quando.</p></div>
       </div>
     </section>
@@ -646,7 +646,7 @@ async def execute_with_approval(task, user, executor):
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Chief-of-staff bate solo em 90,2%</strong><span class="text-neutral-400"> — decompose / delegate / reconcile.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">TIERS dirige modelo + tools + limites</strong><span class="text-neutral-400"> — free/pro/enterprise no orquestrador, nunca no sub.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Sub-agentes têm tools mínimas</strong><span class="text-neutral-400"> — researcher só lê, executor só escreve, schema Pydantic.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">TokenBucket + CircuitBreaker são obrigatórios</strong><span class="text-neutral-400"> — sem isso, um loop queima USD 14k de madrugada.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">TokenBucket + CircuitBreaker sêo obrigatórios</strong><span class="text-neutral-400"> — sem isso, um loop queima USD 14k de madrugada.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">A2A envelope com correlation_id + JWT</strong><span class="text-neutral-400"> — rastreabilidade ponta-a-ponta e auth por hop.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Human-in-the-loop com timeout 24h</strong><span class="text-neutral-400"> — pending/approved/denied/expired/executed, aprovador ≠ requisitante.</span></div></div>
         </div>
