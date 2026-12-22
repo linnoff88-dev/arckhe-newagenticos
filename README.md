@@ -1,22 +1,22 @@
-[![arckhe-newagenticos — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-newagenticos/)
-
 # arckhe-newagenticos — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-newagenticos](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-newagenticos/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-newagenticos/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-newagenticos/](https://linnoff88-dev.github.io/arckhe-newagenticos/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `curso/` | Conteúdo publicado |
+- `curso`
+- `index.html`
 
-## Navegação
+## Na mesma família (N6)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-newagenticos/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-newagenticos)
+Outros projetos do núcleo **N6** — Agentes / Agentic OS (Jarvis, INTELECTO, OpenPCBot, segundo cérebro):
+
+- [loop-r-eng-execucao-longa](https://linnoff88-dev.github.io/arckhe-loop-r-eng-execucao-longa/)
+- [agentes-do-zero](https://linnoff88-dev.github.io/arckhe-agentes-do-zero/)
+- [trabalho-chato-agente](https://linnoff88-dev.github.io/arckhe-trabalho-chato-agente/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-newagenticos](https://github.com/linnoff88-dev/arckhe-newagenticos)
+ARCKHÉ AI · [arckhe-newagenticos](https://github.com/linnoff88-dev/arckhe-newagenticos)
